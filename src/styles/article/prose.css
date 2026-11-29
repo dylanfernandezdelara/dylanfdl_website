@@ -1,4 +1,4 @@
-/* Prose. Scoped to the body so header chrome (title, dek, date) is never
+/* Prose. Scoped to the body so header chrome (title, project links) is never
    caught by these rules and forced to out-specify them. */
 .article-shell__body :is(h1, h2, h3, h4, h5, h6) {
   font-weight: var(--article-heading-weight);

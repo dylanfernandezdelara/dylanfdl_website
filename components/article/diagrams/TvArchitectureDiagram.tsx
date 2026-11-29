@@ -105,7 +105,7 @@ function Diagram({ layout, idSuffix, className }: { layout: Layout; idSuffix: st
   const lapRight = laptop.x + laptop.w
   const tvLeft = tv.x - 2
   const bx = laptop.bracketX
-  const legendY = laptop.frame[1] + laptop.frame[3] + (wide ? 18 : 18)
+  const legendY = laptop.frame[1] + laptop.frame[3] + 18
 
   const legendItems = [
     { kind: 'swatch' as const, tone: 'builtin' as const, label: 'Built into every Samsung TV' },
@@ -120,7 +120,8 @@ function Diagram({ layout, idSuffix, className }: { layout: Layout; idSuffix: st
       viewBox={`0 0 ${layout.width} ${layout.height}`}
       width="100%"
       role="img"
-      aria-labelledby={`${titleId} ${descId}`}
+      aria-labelledby={titleId}
+      aria-describedby={descId}
       className={className}
       style={{ fontFamily: 'var(--font-sans)' }}
     >
@@ -133,7 +134,7 @@ function Diagram({ layout, idSuffix, className }: { layout: Layout; idSuffix: st
       </desc>
       <defs>
         <marker id={marker} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke="var(--fg3)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
         </marker>
       </defs>
 

@@ -69,15 +69,20 @@ export default function ArticleVideo({
 
   useEffect(() => {
     const node = videoRef.current
-    if (!node || !ready || reduced || userPaused.current) {
+    if (!node || !ready) {
       return
     }
 
+    // Scrolling away pauses for everyone, including readers who started it by hand.
     if (!visible) {
       if (!node.paused) {
         pausingForScroll.current = true
         node.pause()
       }
+      return
+    }
+
+    if (reduced || userPaused.current) {
       return
     }
 
