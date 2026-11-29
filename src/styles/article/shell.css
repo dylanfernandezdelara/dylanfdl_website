@@ -96,34 +96,13 @@ html {
     justify-content: flex-start;
   }
 
-  /* The TOC owns the space left of the column, so wide figures can't centre
-     on it. Pin them to the column's left edge and grow right only, into the
-     page's right gutter. */
-  .article-page--with-toc {
-    --article-right-room: calc(
-      (
-          100vw -
-            (
-              var(--article-toc-width) + var(--article-toc-gap) + var(--article-measure) +
-                2 * var(--article-page-pad-x)
-            )
-        ) /
-        2 + var(--article-page-pad-x) - 1.5rem
-    );
-  }
-
+  /* The TOC owns the space left of the column, so a wide figure can't grow
+     there, and growing right only leaves it off centre. Fit it to the column. */
   .article-page--with-toc .article-figure--wide,
   .article-page--with-toc .article-figure--full {
+    width: 100%;
     margin-left: 0;
     transform: none;
-  }
-
-  .article-page--with-toc .article-figure--wide {
-    width: min(var(--article-measure) + var(--article-right-room), 52rem);
-  }
-
-  .article-page--with-toc .article-figure--full {
-    width: min(var(--article-measure) + var(--article-right-room), 64rem);
   }
 
   .article-page--with-toc .article-figure--wide.article-figure--reveal,
