@@ -4,7 +4,6 @@ import type { ReactNode } from 'react'
 import ArticleToc from '@/components/article/ArticleToc'
 import ProjectMeta from '@/components/article/ProjectMeta'
 import type { ContentEntry } from '@/lib/content'
-import { formatContentDate } from '@/lib/content'
 import { PERSON_NAME } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
@@ -14,7 +13,6 @@ type ArticleShellProps = {
 }
 
 export default function ArticleShell({ entry, children }: ArticleShellProps) {
-  const kindLabel = entry.kind === 'projects' ? 'Project' : 'Note'
   const hasToc = entry.headings.length > 0
 
   return (
@@ -43,18 +41,8 @@ export default function ArticleShell({ entry, children }: ArticleShellProps) {
 
         <article className="article-shell">
           <header className="article-shell__header">
-            <p className="article-shell__kind">
-              {kindLabel}
-              {entry.draft ? ' · Draft' : ''}
-            </p>
+            {entry.draft ? <p className="article-shell__kind">Draft</p> : null}
             <h1 className="article-shell__title">{entry.title}</h1>
-            {entry.summary ? (
-              <p className="article-shell__summary">{entry.summary}</p>
-            ) : null}
-            <p className="article-shell__date">
-              {formatContentDate(entry.date)}
-              {entry.updated ? ` · Updated ${formatContentDate(entry.updated)}` : ''}
-            </p>
             <ProjectMeta entry={entry} />
           </header>
 

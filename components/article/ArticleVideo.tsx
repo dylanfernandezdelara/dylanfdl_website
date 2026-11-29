@@ -14,6 +14,11 @@ type ArticleVideoProps = {
   muted?: boolean
 }
 
+/**
+ * Autoplays while on screen (unless the reader prefers reduced motion) and uses the browser's
+ * native controls, which appear on hover. Once the reader pauses it, scrolling away and back
+ * doesn't start it again.
+ */
 export default function ArticleVideo({
   src,
   poster,
@@ -24,7 +29,8 @@ export default function ArticleVideo({
 }: ArticleVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [visible, setVisible] = useState(false)
-  const [paused, setPaused] = useState(false)
+  const userPaused = useRef(false)
+  const pausingForScroll = useRef(false)
   const { reduced, ready } = usePrefersReducedMotion()
 
   useEffect(() => {
@@ -40,8 +46,25 @@ export default function ArticleVideo({
       { threshold: 0.35 }
     )
 
+    const onPause = () => {
+      if (pausingForScroll.current) {
+        pausingForScroll.current = false
+        return
+      }
+      if (!node.ended) userPaused.current = true
+    }
+    const onPlay = () => {
+      userPaused.current = false
+    }
+
     observer.observe(node)
-    return () => observer.disconnect()
+    node.addEventListener('pause', onPause)
+    node.addEventListener('play', onPlay)
+    return () => {
+      observer.disconnect()
+      node.removeEventListener('pause', onPause)
+      node.removeEventListener('play', onPlay)
+    }
   }, [])
 
   useEffect(() => {
@@ -50,16 +73,23 @@ export default function ArticleVideo({
       return
     }
 
-    if (reduced || paused || !visible) {
-      node.pause()
+    // Scrolling away pauses for everyone, including readers who started it by hand.
+    if (!visible) {
+      if (!node.paused) {
+        pausingForScroll.current = true
+        node.pause()
+      }
+      return
+    }
+
+    if (reduced || userPaused.current) {
       return
     }
 
     void node.play().catch(() => {
-      // Autoplay blocked — expose native controls via paused state.
-      setPaused(true)
+      // Autoplay blocked: the native controls are there to start it.
     })
-  }, [paused, ready, reduced, visible])
+  }, [ready, reduced, visible])
 
   return (
     <div className={cn('article-video', className)}>
@@ -73,18 +103,8 @@ export default function ArticleVideo({
         muted={muted}
         loop={loop}
         preload="metadata"
-        controls={reduced || paused}
+        controls
       />
-      {!reduced && (
-        <button
-          type="button"
-          className="article-video__toggle"
-          onClick={() => setPaused((value) => !value)}
-          aria-pressed={paused}
-        >
-          {paused ? 'Play' : 'Pause'}
-        </button>
-      )}
     </div>
   )
 }

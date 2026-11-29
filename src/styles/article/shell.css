@@ -37,7 +37,7 @@ html {
   /* Sections separate; headings bind to the text directly below them. */
   --article-paragraph-gap: 1.5rem;
   --article-section-space: 2.5rem;
-  --article-subsection-space: 1.5rem;
+  --article-subsection-space: 2rem;
   --article-heading-space-after: 0.5rem;
 
   /* Figures breathe wider than the blocks that read as prose. */
@@ -91,11 +91,6 @@ html {
   .article-page--with-toc .article-shell__header {
     text-align: left;
   }
-
-  .article-page--with-toc .article-shell__summary {
-    margin-left: 0;
-    margin-right: 0;
-  }
 }
 
 .article-shell {
@@ -129,24 +124,6 @@ html {
   font-weight: 400;
   line-height: 2rem;
   color: var(--fg0);
-}
-
-/* Dek, not prose: sits with the date on the chrome tier, not the body tier. */
-.article-shell__summary {
-  margin: 1rem auto 0;
-  max-width: 33rem;
-  font-size: 0.875rem;
-  font-style: italic;
-  line-height: 1.5rem;
-  color: var(--fg2);
-  text-wrap: pretty;
-}
-
-.article-shell__date {
-  margin: 1rem 0 0;
-  font-size: 0.875rem;
-  line-height: 1.5rem;
-  color: var(--fg3);
 }
 
 /* flow-root, not grid: grid items never margin-collapse, so a grid body would

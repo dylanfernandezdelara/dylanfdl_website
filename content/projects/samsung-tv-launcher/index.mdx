@@ -1,0 +1,91 @@
+---
+title: "Replacing my Samsung TV's home screen"
+date: "2026-10-19"
+summary: "I replaced my Samsung TV's home screen with one that only shows my apps."
+draft: false
+topics: ["tv", "tizen", "agents"]
+status: "shipped"
+repositoryUrl: "https://github.com/dylanfernandezdelara/samsung-tv-launcher"
+cardImage: "/writing/projects/samsung-tv-launcher/poster.jpg"
+cardVideo: "/writing/projects/samsung-tv-launcher/card.mp4"
+ogImage: "/writing/projects/samsung-tv-launcher/og.jpg"
+---
+
+<Figure width="wide">
+  <ArticleVideo src="/writing/projects/samsung-tv-launcher/demo.mp4" poster="/writing/projects/samsung-tv-launcher/poster.jpg" alt="A Samsung TV turning on into a minimal launcher, moving across app tiles, changing wallpapers, and opening Disney+." />
+</Figure>
+
+I recently bought a TV, and was sad to find out that there are no options to customize the home screen and simplify the UI.
+
+The goal was a home screen with my own launcher of several apps in one row, and I was able to do this with Claude all over Wi-Fi.
+
+<Figure width="wide" caption="Samsung's stock home screen, and my launcher.">
+  <ArticleImage src="/writing/projects/samsung-tv-launcher/before-after.jpg" alt="Samsung's home screen full of recommended apps and promotions, next to the launcher: one row of seven app tiles over a pixel-art wallpaper." />
+</Figure>
+
+## Why Samsung is more difficult than TVs running an Android OS
+
+On a TV with an Android OS, you can install a different launcher and set it as your home screen by sideloading an APK. Samsung TVs run Tizen OS which has limited developer options compared to Android, so you can't sideload arbitrary apps or get a shell, and the Home button always takes you to the Tizen OS home screen.
+
+The one thing Tizen does allow for is the installation of apps in Developer Mode as long as the app is signed with your own Samsung certificate.
+
+## How I did it
+
+First of all, I was blown away by how accessible TVs are as long as your agents can run on the same Wi-Fi network. I guess there are a lot of assumptions baked into making sure only trusted users are on the Wi-Fi network, but still, it's surprising that Claude could immediately find and interact with my TV remotely.
+
+<Figure width="wide" caption="Claude never touches the TV directly. It runs tools on my laptop, and each tool uses a different way into the TV.">
+  <TvArchitectureDiagram />
+</Figure>
+
+There are a few components on Samsung TV that make this possible:
+
+- **REST API.** Tizen runs a small web server accessible via a REST API. There isn't a centralized source here for official docs, but Samsung has some docs on their Smart View SDK, and there are various open source projects (`samsungctl`, etc.) that have figured out which endpoints are available.
+- **Remote WebSocket.** Tizen can open a WebSocket in order to receive button inputs, so this allows us to interact with the TV in the same way that you would with a remote.
+- **Debug bridge.** `sdb` (Smart Development Bridge) enables app installations and forwarding of Chrome DevTools. `sdb` comes installed onto stock Tizen OS, but you need to enable Developer Mode via typing 12345 on the Apps screen, and allowlisting your laptop's IP address.
+
+Once all three components are set up, Claude can write scripts to open apps, send remote button inputs, and install apps via the debugger.
+
+## Signing the app
+
+Developer Mode alone isn't enough to install an app. The TV only accepts apps signed with a certificate that Samsung issues for that specific TV, and this was the one part Claude couldn't do for me.
+
+1. **Install the tools.** I installed Samsung's Tizen Studio command-line tools on my laptop (about 1–2 GB). These include `sdb` and `tizen`, the command that packages and signs apps.
+2. **Make the certificate by hand.** Tizen Studio comes with a small Certificate Manager app, and there's no command-line way to make a certificate. I created a new Samsung TV profile, signed in with my Samsung account, and let it fill in my TV's ID. That produces an author certificate and a distributor certificate tied to my account and my TV.
+3. **Sign and install.** Claude's deploy script signs the launcher with that profile and installs it over the debug bridge.
+
+This is also what makes Developer Mode reasonably safe: someone else on my Wi-Fi can't install apps on my TV without a Samsung-issued certificate for it.
+
+## Trade-offs
+### The remote home button still takes you to the Samsung home screen
+
+Tizen OS doesn't let you set the Home or Back buttons to a custom app, so you are always taken to the stock home screen. The workaround is to keep the launcher running in the background and have it reopen itself whenever Samsung's home screen comes to the front. At first, this was too slow and the stock Samsung home screen would flash for a second before opening the new launcher.
+
+How could I bring the launcher back faster?
+
+In general, the TV slows down timers in apps that aren't on screen, so a normal timer in a background app might only fire about once a second. Timers inside a [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API), however, aren't slowed down nearly as much. The custom launcher runs a worker that does nothing but tick every 50 ms, and uses it to wake up and check if the Samsung stock home screen is foregrounded. If it is, it launches the custom home screen.
+
+If I actually need Samsung's home, for settings for example, pressing Back twice quickly on the launcher opens it and pauses the watcher for two minutes.
+
+### Deciding if I should root the TV
+Rooting the TV would open up a whole range of customization possibilities, but Samsung doesn't offer an official way to root (it disables `sdb root` on retail TVs).
+
+Even if I were able to root the TV, I could:
+
+- brick the TV,
+- void the warranty, and/or
+- limit how extensible this setup is, since the root access trick might only work on certain OS versions.
+
+Instead, I think it is better to rely on Samsung's official Developer Mode, and have the launcher behave like any other app.
+
+### The phone remote skips Samsung's home entirely
+
+I also built an iPhone remote that talks to the TV over Wi-Fi. Its Home button calls the REST API to open the launcher directly.
+
+## Setting it up on your TV
+
+Connect your TV and computer to the same Wi-Fi. Then give Claude or another coding agent this prompt:
+
+```text
+Follow AGENTS.md in https://github.com/dylanfernandezdelara/samsung-tv-launcher
+and install this launcher on my Samsung TV.
+```
