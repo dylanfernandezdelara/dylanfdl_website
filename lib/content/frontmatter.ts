@@ -148,6 +148,7 @@ export function parseContentFrontMatter(
     updated,
     topics: parseTopics(frontMatter),
     cardImage: optionalString(frontMatter, 'cardImage'),
+    cardVideo: optionalString(frontMatter, 'cardVideo'),
     ogImage: optionalString(frontMatter, 'ogImage'),
   }
 

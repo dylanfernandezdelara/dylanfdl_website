@@ -125,7 +125,7 @@ describe('layoutGrid', () => {
     expect(columns).toContain('gap-4')
     expect(shell).toContain('--article-measure: 33rem;')
     expect(shell).toContain('--article-paragraph-gap: 1.5rem;')
-    expect(shell).toContain('--article-subsection-space: 1.5rem;')
+    expect(shell).toContain('--article-subsection-space: 2rem;')
     expect(shell).toContain('--article-heading-space-after: 0.5rem;')
     expect(shell).toContain('--article-heading-line-height: 2rem;')
     expect(shell).toContain('line-height: 2rem;')

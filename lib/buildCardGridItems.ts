@@ -91,6 +91,7 @@ export function buildCardGridItems(): CardGridSerializableItem[] {
     title: entry.title,
     dateLabel: formatContentDateCardGrid(entry.date),
     href: contentCanonicalPath(entry.kind, entry.slug),
+    videoSrc: entry.cardVideo,
     posterSrc: entry.cardImage,
   }))
 

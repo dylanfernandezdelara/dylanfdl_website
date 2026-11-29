@@ -8,6 +8,7 @@ import BrowserFrame from '@/components/article/BrowserFrame'
 import Callout from '@/components/article/Callout'
 import CodeBlock from '@/components/article/CodeBlock'
 import Figure from '@/components/article/Figure'
+import TvArchitectureDiagram from '@/components/article/diagrams/TvArchitectureDiagram'
 import { INLINE_LINK_STYLES } from '@/lib/linkStyles'
 import { cn } from '@/lib/utils'
 
@@ -58,6 +59,7 @@ export const articleMdxComponents: MDXComponents = {
   Figure,
   ArticleImage,
   ArticleVideo,
+  TvArchitectureDiagram,
   Callout,
   BrowserFrame,
 }

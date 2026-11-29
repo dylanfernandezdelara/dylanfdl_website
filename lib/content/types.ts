@@ -16,6 +16,7 @@ type SharedFrontMatter = {
   draft: boolean
   topics: string[]
   cardImage?: string
+  cardVideo?: string
   ogImage?: string
 }
 

@@ -7,13 +7,6 @@
   gap: 0.5rem 1.5rem;
 }
 
-.article-project-meta__status {
-  font-size: 0.75rem;
-  color: var(--fg3);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .article-project-meta__actions {
   display: flex;
   flex-wrap: wrap;

@@ -88,7 +88,6 @@
   height: auto;
 }
 
-.article-video__toggle,
 .article-rough__toggle {
   position: absolute;
   right: 0.65rem;
@@ -105,7 +104,6 @@
     border-color var(--article-duration-fast) var(--article-ease-out);
 }
 
-.article-video__toggle:hover,
 .article-rough__toggle:hover {
   color: var(--fg0);
   border-color: var(--fg4);

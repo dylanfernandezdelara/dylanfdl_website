@@ -46,10 +46,11 @@ describe('CardGridCard dates', () => {
     expect(link.textContent).not.toContain('Apr 2023')
   })
 
-  it('keeps the date on writing cards', () => {
+  it('shows only the title on writing cards', () => {
     render(<CardGridCard row={row(project)} />)
 
     const link = screen.getByRole('link', { name: /Example project/ })
-    expect(link.textContent).toContain('Jan 2025')
+    expect(link.textContent).toContain('Example project')
+    expect(link.textContent).not.toContain('Jan 2025')
   })
 })
