@@ -24,14 +24,7 @@
 
   .article-figure--wide,
   .article-figure--full {
-    width: 100%;
-    margin-left: 0;
-    transform: none;
-  }
-
-  .article-figure--wide.article-figure--reveal,
-  .article-figure--full.article-figure--reveal {
-    animation-name: article-figure-in-contained;
+    --article-figure-width: 100%;
   }
 }
 

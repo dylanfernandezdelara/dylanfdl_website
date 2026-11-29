@@ -7,40 +7,28 @@
   max-width: var(--article-measure);
 }
 
-.article-figure--wide {
-  width: min(100vw - 2rem, 52rem);
+/* Centred with margins, not translateX(-50%): a lasting transform is one more
+   layer for Safari to composite on every scroll frame. */
+.article-figure--wide,
+.article-figure--full {
+  width: var(--article-figure-width);
   max-width: none;
-  margin-left: 50%;
-  transform: translateX(-50%);
+  margin-left: calc((100% - var(--article-figure-width)) / 2);
+}
+
+.article-figure--wide {
+  --article-figure-width: min(100vw - 2rem, var(--article-wide-width));
 }
 
 .article-figure--full {
-  width: min(100vw - 1rem, 64rem);
-  max-width: none;
-  margin-left: 50%;
-  transform: translateX(-50%);
+  --article-figure-width: min(100vw - 1rem, 64rem);
 }
 
 .article-figure--reveal {
-  animation: article-figure-in var(--article-duration-enter) var(--article-ease-out) both;
+  animation: article-figure-in var(--article-duration-enter) var(--article-ease-out) backwards;
 }
 
 @keyframes article-figure-in {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-}
-
-.article-figure--contained.article-figure--reveal {
-  animation-name: article-figure-in-contained;
-}
-
-@keyframes article-figure-in-contained {
   from {
     opacity: 0;
     transform: translateY(10px);
