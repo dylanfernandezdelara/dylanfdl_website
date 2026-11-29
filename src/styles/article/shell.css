@@ -40,9 +40,10 @@ html {
   --article-subsection-space: 2rem;
   --article-heading-space-after: 0.5rem;
 
-  /* Figures breathe wider than the blocks that read as prose. */
+  /* Figures breathe with more space above and below than prose. Wide figures
+     match the text column: anything wider dwarfed the 33rem measure. */
   --article-figure-gap: 2rem;
-  --article-wide-width: 36rem;
+  --article-wide-width: var(--article-measure);
 
   /* Padding is inside max-width under border-box, so reserve it here. */
   max-width: calc(var(--article-measure) + 2 * var(--article-page-pad-x));
