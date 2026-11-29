@@ -91,6 +91,45 @@ html {
   .article-page--with-toc .article-shell__header {
     text-align: left;
   }
+
+  .article-page--with-toc .article-project-meta {
+    justify-content: flex-start;
+  }
+
+  /* The TOC owns the space left of the column, so wide figures can't centre
+     on it. Pin them to the column's left edge and grow right only, into the
+     page's right gutter. */
+  .article-page--with-toc {
+    --article-right-room: calc(
+      (
+          100vw -
+            (
+              var(--article-toc-width) + var(--article-toc-gap) + var(--article-measure) +
+                2 * var(--article-page-pad-x)
+            )
+        ) /
+        2 + var(--article-page-pad-x) - 1.5rem
+    );
+  }
+
+  .article-page--with-toc .article-figure--wide,
+  .article-page--with-toc .article-figure--full {
+    margin-left: 0;
+    transform: none;
+  }
+
+  .article-page--with-toc .article-figure--wide {
+    width: min(var(--article-measure) + var(--article-right-room), 52rem);
+  }
+
+  .article-page--with-toc .article-figure--full {
+    width: min(var(--article-measure) + var(--article-right-room), 64rem);
+  }
+
+  .article-page--with-toc .article-figure--wide.article-figure--reveal,
+  .article-page--with-toc .article-figure--full.article-figure--reveal {
+    animation-name: article-figure-in-contained;
+  }
 }
 
 .article-shell {
