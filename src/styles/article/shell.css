@@ -97,12 +97,10 @@ html {
     grid-column: 2;
   }
 
-  .article-page--with-toc .article-shell__header {
-    text-align: left;
-  }
-
-  .article-page--with-toc .article-project-meta {
-    justify-content: flex-start;
+  /* The rails only exist to centre the column; the site header spans the column
+     so it is centred too, and the name and "Home" line up with the text edges. */
+  .article-page--with-toc .article-site-header {
+    margin-inline: var(--article-rail);
   }
 
   /* Wide and full figures stay centred on the column but never reach the TOC. */
@@ -125,7 +123,6 @@ html {
 .article-shell__header {
   margin-top: var(--article-title-block-offset);
   margin-bottom: 2.5rem;
-  text-align: center;
   /* backwards, not both: once an entry animation ends it must let go of transform,
      or the header, body and figures stay on their own compositing layers for the
      whole visit and Safari scrolls the playing video through them every frame. */

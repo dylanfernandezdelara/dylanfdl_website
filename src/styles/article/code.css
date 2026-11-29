@@ -1,6 +1,8 @@
+/* Same spacing as image and diagram figures. */
 .article-code {
-  margin: var(--article-paragraph-gap) 0;
-  border: 1px solid var(--bg2);
+  margin: var(--article-figure-gap) 0;
+  outline: 1px solid var(--bg2);
+  outline-offset: -1px;
   border-radius: 0.5rem;
   overflow: hidden;
   background: var(--bg1);
@@ -11,12 +13,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.45rem 0.75rem;
+  height: 2.5rem;
+  padding: 0 0.75rem;
   border-bottom: 1px solid var(--bg2);
 }
 
 .article-code__lang {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--fg3);
   text-transform: lowercase;
 }
@@ -49,6 +52,13 @@
   background: transparent !important;
   border: 0 !important;
   -webkit-overflow-scrolling: touch;
+}
+
+/* Plain text (prompts, prose) wraps instead of hiding behind a horizontal scroll. */
+.article-code__pre[data-language='text'],
+.article-code__pre[data-language='text'] code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .article-code__pre code {

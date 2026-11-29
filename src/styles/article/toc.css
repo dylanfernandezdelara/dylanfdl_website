@@ -7,15 +7,16 @@
     display: block;
     position: sticky;
     top: 6rem;
-    padding-top: var(--article-title-block-offset);
+    /* Drop the "Contents" label so its baseline sits on the title's first
+       baseline (28px Lora on a 32px line vs 13px sans on a 24px line). */
+    padding-top: calc(var(--article-title-block-offset) + 9px);
   }
 }
 
 .article-toc__label {
-  margin: 0 0 0.75rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
   color: var(--fg3);
 }
 
@@ -25,10 +26,11 @@
   padding: 0;
 }
 
+/* 20px lines + 4px gap: single-line items repeat every 24px. */
 .article-toc__item {
-  margin: 0 0 0.45rem;
-  font-size: 0.8rem;
-  line-height: 1.4;
+  margin: 0 0 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
 }
 
 .article-toc__item--nested {

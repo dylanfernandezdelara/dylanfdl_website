@@ -48,20 +48,23 @@ type Layout = {
   tv: { frame: [number, number, number, number]; x: number; w: number }
   labelY: number
   legend: 'row' | 'stack'
+  legendX: number[]
 }
 
+/** Drawn at the article column's width (33rem = 528px) so it renders at 1:1. */
 const DESKTOP: Layout = {
   wide: true,
-  width: 680,
-  height: 470,
-  title: 15,
-  sub: 13,
-  boxH: 64,
-  rows: [60, 150, 240, 330],
-  laptop: { frame: [30, 20, 230, 400], x: 60, w: 180, bracketX: 46 },
-  tv: { frame: [380, 20, 270, 400], x: 400, w: 230 },
-  labelY: 42,
+  width: 528,
+  height: 392,
+  title: 13,
+  sub: 11.5,
+  boxH: 56,
+  rows: [52, 126, 200, 274],
+  laptop: { frame: [12, 12, 216, 336], x: 40, w: 176, bracketX: 26 },
+  tv: { frame: [300, 12, 216, 336], x: 312, w: 192 },
+  labelY: 34,
   legend: 'row',
+  legendX: [12, 211, 401],
 }
 
 const PHONE: Layout = {
@@ -76,6 +79,7 @@ const PHONE: Layout = {
   tv: { frame: [194, 8, 160, 306], x: 204, w: 140 },
   labelY: 25,
   legend: 'stack',
+  legendX: [12, 12, 12],
 }
 
 function Box({ x, y, w, node, layout }: { x: number; y: number; w: number; node: Node; layout: Layout }) {
@@ -112,7 +116,7 @@ function Diagram({ layout, idSuffix, className }: { layout: Layout; idSuffix: st
     { kind: 'swatch' as const, tone: 'devmode' as const, label: 'Added by Developer Mode' },
     { kind: 'dash' as const, label: 'Via debug bridge' },
   ]
-  const legendX = wide ? [40, 250, 466] : [12, 12, 12]
+  const { legendX } = layout
   const legendYs = wide ? [legendY, legendY, legendY] : [legendY, legendY + 22, legendY + 44]
 
   return (

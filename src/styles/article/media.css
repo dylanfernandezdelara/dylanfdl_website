@@ -39,18 +39,21 @@
   }
 }
 
+/* Outline, not border: a border adds 2px to every figure (knocking what follows
+   off the 8px grid) and shrinks the media inside to 526px. */
 .article-figure__media {
-  border: 1px solid var(--bg2);
+  outline: 1px solid var(--bg2);
+  outline-offset: -1px;
   border-radius: 0.5rem;
   overflow: hidden;
   background: var(--bg1);
 }
 
 .article-figure__caption {
-  margin-top: 0.65rem;
-  text-align: center;
-  font-size: 0.8rem;
-  line-height: 1.45;
+  margin-top: 0.5rem;
+  text-align: left;
+  font-size: 0.8125rem;
+  line-height: 1rem;
   color: var(--fg3);
 }
 
@@ -70,10 +73,13 @@
   position: relative;
 }
 
+/* 66:37 is 16:9 snapped to 528 x 296, an 8px multiple (crops one pixel row). */
 .article-video__el {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 66 / 37;
+  object-fit: cover;
 }
 
 .article-rough__toggle {

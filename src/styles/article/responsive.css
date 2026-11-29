@@ -26,6 +26,12 @@
   .article-figure--full {
     --article-figure-width: 100%;
   }
+
+  /* dfdl/map.css re-declares the title size on .article-shell, which beats the
+     .article-page token above; set it at the same level. */
+  .article-page .article-shell {
+    --article-title-size: 1.5rem;
+  }
 }
 
 @media (max-width: 480px) {
