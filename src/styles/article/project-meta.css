@@ -1,9 +1,11 @@
 .article-project-meta {
   margin-top: 1rem;
+  /* A 24px row keeps the body that follows on the 8px grid (the icon is 20px). */
+  min-height: 1.5rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.5rem 1.5rem;
 }
 

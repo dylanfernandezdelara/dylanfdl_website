@@ -130,6 +130,9 @@
   color: var(--purple);
   padding: 0.2em 0.4em;
   border: 1px solid var(--bg2);
+  /* The mono font's taller metrics would grow the line box past 24px and push
+     everything below off the rhythm; padding and border don't affect it. */
+  line-height: 1;
 }
 
 .article-shell__body hr {
