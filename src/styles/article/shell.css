@@ -61,11 +61,16 @@ html {
   }
 }
 
+/* With a TOC the page widens to hold a wide figure centred on the column plus a
+   TOC rail on each side (the right one stays empty), so the column sits in the
+   middle of the page and the TOC sits to its left. */
 @media (min-width: 1080px) {
   .article-page--with-toc {
+    --article-rail: calc(var(--article-toc-width) + var(--article-toc-gap));
+    --article-wide-width: 52rem;
+
     max-width: calc(
-      var(--article-toc-width) + var(--article-toc-gap) + var(--article-measure) +
-        2 * var(--article-page-pad-x)
+      var(--article-wide-width) + 2 * var(--article-rail) + 2 * var(--article-page-pad-x)
     );
   }
 }
@@ -79,13 +84,16 @@ html {
 
 @media (min-width: 1080px) {
   .article-page--with-toc .article-layout {
-    grid-template-columns: var(--article-toc-width) minmax(0, var(--article-measure));
+    grid-template-columns:
+      var(--article-toc-width)
+      minmax(0, 1fr)
+      var(--article-toc-width);
     column-gap: var(--article-toc-gap);
     align-items: start;
   }
 
   .article-page--with-toc .article-shell {
-    margin: 0;
+    grid-column: 2;
   }
 
   .article-page--with-toc .article-shell__header {
@@ -96,39 +104,13 @@ html {
     justify-content: flex-start;
   }
 
-  /* The TOC owns the space left of the column, so wide figures can't centre
-     on it. Pin them to the column's left edge and grow right only, into the
-     page's right gutter. */
-  .article-page--with-toc {
-    --article-right-room: calc(
-      (
-          100vw -
-            (
-              var(--article-toc-width) + var(--article-toc-gap) + var(--article-measure) +
-                2 * var(--article-page-pad-x)
-            )
-        ) /
-        2 + var(--article-page-pad-x) - 1.5rem
-    );
-  }
-
+  /* Wide and full figures stay centred on the column but never reach the TOC. */
   .article-page--with-toc .article-figure--wide,
   .article-page--with-toc .article-figure--full {
-    margin-left: 0;
-    transform: none;
-  }
-
-  .article-page--with-toc .article-figure--wide {
-    width: min(var(--article-measure) + var(--article-right-room), 52rem);
-  }
-
-  .article-page--with-toc .article-figure--full {
-    width: min(var(--article-measure) + var(--article-right-room), 64rem);
-  }
-
-  .article-page--with-toc .article-figure--wide.article-figure--reveal,
-  .article-page--with-toc .article-figure--full.article-figure--reveal {
-    animation-name: article-figure-in-contained;
+    width: min(
+      var(--article-wide-width),
+      100vw - 2 * (var(--article-rail) + var(--article-page-pad-x)) - 1rem
+    );
   }
 }
 
