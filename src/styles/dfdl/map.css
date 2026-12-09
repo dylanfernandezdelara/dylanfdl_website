@@ -45,7 +45,7 @@
 
 }
 
-/* Article type roles: Allo headline title (28), sans headings at 600 (20, 17), 15px reading body. As before dfdl. */
+/* Article type roles: Lora headline title (28), sans headings at 600 (20, 17), 15px reading body. As before dfdl. */
 .article-shell {
   --article-body-size: var(--type-reading-size);
   --article-title-size: var(--type-headline-size);
@@ -59,7 +59,7 @@
   --article-duration-enter: var(--motion-slow);
 }
 
-/* Article headings take the dfdl heading family (sans); the title uses Allo via font-serif. */
+/* Article headings take the dfdl heading family (sans); the title keeps Lora via font-serif. */
 .article-shell__body :is(h2, h3, h4, h5, h6),
 .article-heading--h2,
 .article-heading--h3 {

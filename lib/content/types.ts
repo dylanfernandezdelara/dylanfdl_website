@@ -20,8 +20,6 @@ type SharedFrontMatter = {
   cardImageMatte?: string
   /** Muted looping card video (MP4). The card falls back to cardImage under reduced motion. */
   cardVideo?: string
-  /** Optional WebM of cardVideo, offered first when the browser supports it. */
-  cardVideoWebm?: string
   ogImage?: string
 }
 

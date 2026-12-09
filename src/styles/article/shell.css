@@ -141,7 +141,7 @@ html {
 .article-shell__title {
   margin: 0;
   text-wrap: balance;
-  font-family: var(--font-allo), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-lora), ui-serif, Georgia, serif;
   font-size: var(--article-title-size);
   font-weight: 400;
   line-height: 2rem;

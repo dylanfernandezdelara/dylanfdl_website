@@ -23,7 +23,6 @@ export type CardProps = {
   imageMatte?: string
   /** Muted loop shown over the image; the image stays as poster and reduced-motion fallback. */
   videoSrc?: string
-  videoWebmSrc?: string
 }
 
 export default function Card({
@@ -33,7 +32,6 @@ export default function Card({
   imageSrc,
   imageMatte,
   videoSrc,
-  videoWebmSrc,
 }: CardProps) {
   const inner = (
     <>
@@ -55,7 +53,6 @@ export default function Card({
         {videoSrc ? (
           <CardVideo
             src={videoSrc}
-            webmSrc={videoWebmSrc}
             poster={imageSrc}
             className={cn(mediaImageClassName, 'object-cover')}
           />
