@@ -8,6 +8,21 @@
   box-sizing: border-box;
 }
 
+/* Allo everywhere at ROND 0 (sharp corners); weights still come from the
+   font-weight utilities, this only pins the roundness axis site-wide. */
+body {
+  font-variation-settings: 'ROND' 0;
+}
+
+/* Display setting for the homepage name: light, optical size 32, tight tracking. */
+.allo-display {
+  font-variation-settings:
+    'wght' 300,
+    'opsz' 32,
+    'ROND' 0;
+  letter-spacing: -0.02em;
+}
+
 html {
   font-size: 16px;
   background-color: var(--bg-color);

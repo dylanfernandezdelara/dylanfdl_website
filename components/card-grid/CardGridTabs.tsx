@@ -1,14 +1,13 @@
 'use client'
 
-import { type KeyboardEvent } from 'react'
+import { useRef, type KeyboardEvent } from 'react'
 
 import { TAB_OPTIONS } from '@/components/card-grid/constants'
-import useTabIndicator from '@/components/card-grid/useTabIndicator'
 import type { CardGridFilter } from '@/lib/buildCardGridItems'
 import { cn } from '@/lib/utils'
 
 const tabButtonBase =
-  'relative z-10 inline-flex items-center rounded-sm px-2 text-sm font-medium leading-4 transition-colors duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue motion-reduce:transition-none'
+  'inline-flex items-center text-sm font-normal leading-4 transition-colors duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue motion-reduce:transition-none'
 
 type Props = {
   filter: CardGridFilter
@@ -16,7 +15,7 @@ type Props = {
 }
 
 export default function CardGridTabs({ filter, onSelect }: Props) {
-  const { tablistRef, tabButtonRefs, showPill, indicatorStyle } = useTabIndicator(filter)
+  const tabButtonRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const lastIndex = TAB_OPTIONS.length - 1
@@ -50,25 +49,10 @@ export default function CardGridTabs({ filter, onSelect }: Props) {
   }
 
   return (
-    <div className="mb-4 flex flex-wrap gap-2">
-      <div
-        ref={tablistRef}
-        role="tablist"
-        aria-label="Filter work"
-        className="relative inline-flex h-8 items-stretch rounded-md bg-bg2 p-0.5 ring-1 ring-bg3"
-      >
-        {showPill ? (
-          <span
-            aria-hidden
-            className="pointer-events-none absolute z-0 rounded-sm bg-bg0 shadow-sm motion-reduce:hidden"
-            style={indicatorStyle}
-          />
-        ) : null}
+    <div className="mb-6 flex flex-wrap">
+      <div role="tablist" aria-label="Filter work" className="flex h-8 items-stretch gap-6">
         {TAB_OPTIONS.map(({ id, label }, index) => {
           const selected = filter === id
-          const selectedClass = showPill
-            ? 'text-fg0 motion-reduce:bg-bg0 motion-reduce:shadow-sm'
-            : 'bg-bg0 text-fg0 shadow-sm'
 
           return (
             <button
@@ -82,7 +66,7 @@ export default function CardGridTabs({ filter, onSelect }: Props) {
               aria-selected={selected}
               aria-controls={selected ? 'tabpanel-work' : undefined}
               tabIndex={selected ? 0 : -1}
-              className={cn(tabButtonBase, selected ? selectedClass : 'text-fg3 hover:text-fg1')}
+              className={cn(tabButtonBase, selected ? 'text-fg0' : 'text-fg3 hover:text-fg1')}
               onClick={() => onSelect(id)}
               onKeyDown={(event) => handleKeyDown(event, index)}
             >

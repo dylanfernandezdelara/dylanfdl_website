@@ -51,13 +51,16 @@ export default function HomePage() {
         })}
       />
       <div className="mx-auto max-w-4xl px-4 pt-20 text-base leading-6 min-[481px]:px-6 md:px-8 md:pt-16">
-        <div className="text-pretty text-sm font-[450] leading-6 text-fg1 min-[640px]:max-w-[39rem]">
-          <h1 className="mb-6 font-serif text-2xl font-normal leading-8 text-fg0">Dylan Fernandez de Lara</h1>
+        <div className="text-pretty text-sm font-normal leading-6 text-fg1 min-[640px]:max-w-[39rem]">
+          <h1 className="allo-display mb-6 font-serif text-[32px] leading-8 text-fg0">Dylan Fernandez de Lara</h1>
           <p className="mb-4">
             I am an{'\u00A0'}<OptimistText />
           </p>
           <p className="mb-4">
-            I am a {PERSON_ROLE} at {EMPLOYER_NAME}. Previously, I did post-training at{' '}
+            I am a {PERSON_ROLE} at {EMPLOYER_NAME}.
+          </p>
+          <p className="mb-4">
+            Previously, I did post-training at{' '}
             <ExternalLink allowWrap href={HOME_INTRO_LINKS.meta.href}>{HOME_INTRO_LINKS.meta.label}</ExternalLink> and built
             RL environments for frontier coding agents. Before that, I scaled crash infrastructure for{' '}
             <ExternalLink allowWrap href={HOME_INTRO_LINKS.aiGlasses.href}>{HOME_INTRO_LINKS.aiGlasses.label}</ExternalLink>.

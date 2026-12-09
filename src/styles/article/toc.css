@@ -8,7 +8,7 @@
     position: sticky;
     top: 6rem;
     /* Drop the "Contents" label so its baseline sits on the title's first
-       baseline (28px Lora on a 32px line vs 13px sans on a 24px line). */
+       baseline (28px Allo on a 32px line vs 13px sans on a 24px line). */
     padding-top: calc(var(--article-title-block-offset) + 9px);
   }
 }

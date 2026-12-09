@@ -16,7 +16,12 @@ type SharedFrontMatter = {
   draft: boolean
   topics: string[]
   cardImage?: string
+  /** Solid colour behind a contained card image; set it when the image must not be cropped. */
+  cardImageMatte?: string
+  /** Muted looping card video (MP4). The card falls back to cardImage under reduced motion. */
   cardVideo?: string
+  /** Optional WebM of cardVideo, offered first when the browser supports it. */
+  cardVideoWebm?: string
   ogImage?: string
 }
 

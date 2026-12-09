@@ -46,10 +46,10 @@
   --rounded-full: 9999px;
 
   /* ---- Type roles, measured from dylanfdl.com's rendered text (2026-09-25) and chosen by Dylan to match it:
-     Lora only for titles (page title 24/32, article title 28/32); headings are sans at 600 and step down by size
+     Allo throughout (Lora retired 2026-12-08); titles (page title 24/32, article title 28/32); headings are sans at 600 and step down by size
      (title 20, heading 17); prose 14/24 at 450, articles 15/24; interface text 14/20. ---- */
-  --font-display-family: var(--font-lora), ui-serif, Georgia, serif;
-  --font-heading-family: ui-sans-serif, system-ui, sans-serif;
+  --font-display-family: var(--font-allo), ui-sans-serif, system-ui, sans-serif;
+  --font-heading-family: var(--font-allo), ui-sans-serif, system-ui, sans-serif;
   --type-headline-size: 1.75rem;
   --type-headline-leading: 2rem;
   --type-headline-weight: 400;
@@ -385,8 +385,8 @@
 /* ---- Quiet mode: data-quiet on the root for data-dense products. Headings go sans, the accent role collapses
    into the neutrals so selection is carried by weight and hairlines. Same neutrals, type roles, radius, motion. ---- */
 [data-quiet] {
-  --font-heading-family: ui-sans-serif, system-ui, sans-serif;
-  --font-display-family: ui-sans-serif, system-ui, sans-serif;
+  --font-heading-family: var(--font-allo), ui-sans-serif, system-ui, sans-serif;
+  --font-display-family: var(--font-allo), ui-sans-serif, system-ui, sans-serif;
   --border-focus: var(--fg-strong);
   --accent-bg: var(--bg-surface-active);
   --accent-border: var(--border-strong);

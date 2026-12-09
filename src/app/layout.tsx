@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { GeistMono } from 'geist/font/mono'
-import { Lora } from 'next/font/google'
+import localFont from 'next/font/local'
 
 import {
   DEFAULT_DESCRIPTION,
@@ -20,10 +20,12 @@ import '../styles/globals.css'
 import '../styles/effects.css'
 import '../styles/dfdl/map.css'
 
-const lora = Lora({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  variable: '--font-lora',
+const allo = localFont({
+  src: '../fonts/AlloVariable.woff2',
+  weight: '100 900',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-allo',
 })
 
 export const metadata: Metadata = {
@@ -63,7 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${GeistMono.variable} ${lora.variable} font-sans`}
+      className={`${GeistMono.variable} ${allo.variable} font-sans`}
       suppressHydrationWarning
     >
       <head>
