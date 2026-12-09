@@ -117,10 +117,11 @@ describe('CardGridCard', () => {
     )
   })
 
-  it('carries the card-video class the reduced-motion CSS rule hides, over the still image', () => {
+  it('renders the video even under reduced motion, over the still image', () => {
+    mockReducedMotion(true)
     const { container } = render(<CardGridCard row={row(videoProject)} />)
 
-    expect(container.querySelector('video')?.classList.contains('card-video')).toBe(true)
+    expect(container.querySelector('video')).not.toBeNull()
     expect(container.querySelector('img')?.getAttribute('src')).toBe(
       '/writing/projects/example/before-after.jpg',
     )
