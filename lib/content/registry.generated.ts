@@ -7,6 +7,7 @@ export type ContentModule = {
 }
 
 export const contentRegistryKeys = [
+  'notes/component-showcase',
   'projects/samsung-tv-launcher',
 ] as const
 
@@ -14,6 +15,8 @@ export type ContentRegistryKey = (typeof contentRegistryKeys)[number]
 
 export function loadContentModule(key: string): Promise<ContentModule> | null {
   switch (key) {
+    case 'notes/component-showcase':
+      return import('../../content/notes/component-showcase/index.mdx') as Promise<ContentModule>
     case 'projects/samsung-tv-launcher':
       return import('../../content/projects/samsung-tv-launcher/index.mdx') as Promise<ContentModule>
     default:

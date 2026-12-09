@@ -94,11 +94,13 @@ describe('useCardGridRows', () => {
     expect(result.current.activeRows.every((row) => row.phase === 'stay')).toBe(true)
   })
 
-  it('shows stay immediately when prefers-reduced-motion is set', () => {
+  it('still runs the enter sequence when prefers-reduced-motion is set', () => {
     stubMatchMedia(true)
     const { result } = renderHook(() => useCardGridRows(items))
 
-    expect(result.current.activeRows.every((row) => row.phase === 'stay')).toBe(true)
+    // The grid deliberately ignores reduced motion (owner's direction):
+    // rows enter with the same animation as for anyone else.
+    expect(result.current.activeRows.every((row) => row.phase === 'enter')).toBe(true)
   })
 
   it('merges filter changes after mount', () => {
