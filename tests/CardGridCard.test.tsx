@@ -69,14 +69,14 @@ describe('CardGridCard', () => {
     vi.unstubAllGlobals()
   })
 
-  it('shows the music poster as a still image, never a video', () => {
+  it('shows the music poster as the still under the card video', () => {
     const { container } = render(<CardGridCard row={row(music)} />)
 
     const link = screen.getByRole('link', { name: /Stravinsky: Le Sacre du Printemps/ })
     expect(link.textContent).not.toContain('Apr 2023')
     expect(link.textContent).not.toContain('·')
     expect(link.getAttribute('target')).toBe('_blank')
-    expect(container.querySelector('video')).toBeNull()
+    expect(container.querySelector('video')).not.toBeNull()
     const img = container.querySelector('img')
     expect(img?.getAttribute('src')).toBe('/artifacts/yale-dance-lab-poster.webp')
     expect(img?.className).toContain('object-cover')
@@ -127,10 +127,15 @@ describe('CardGridCard', () => {
     )
   })
 
-  it('keeps music cards static even when motion is allowed', () => {
+  it('renders the looping video on music cards too', () => {
     mockReducedMotion(false)
     const { container } = render(<CardGridCard row={row(music)} />)
 
-    expect(container.querySelector('video')).toBeNull()
+    const video = container.querySelector('video')
+    expect(video).not.toBeNull()
+    expect(video?.getAttribute('poster')).toBe('/artifacts/yale-dance-lab-poster.webp')
+    expect(container.querySelector('img')?.getAttribute('src')).toBe(
+      '/artifacts/yale-dance-lab-poster.webp',
+    )
   })
 })

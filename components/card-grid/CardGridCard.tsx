@@ -49,7 +49,7 @@ export default function CardGridCard({ row }: Props) {
           external={row.item.kind === 'artifact'}
           imageSrc={row.item.posterSrc}
           imageMatte={row.item.kind === 'writing' ? row.item.posterMatte : undefined}
-          videoSrc={row.item.kind === 'writing' ? row.item.videoSrc : undefined}
+          videoSrc={row.item.videoSrc}
         />
       </div>
     </li>
