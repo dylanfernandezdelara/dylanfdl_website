@@ -9,11 +9,9 @@ import { mergeRowsForFilter } from '@/components/card-grid/mergeRows'
 import {
   enterRowsFor,
   itemKey,
-  rowsForItems,
   sortedItemsForFilter,
   type GridRow,
 } from '@/components/card-grid/model'
-import usePrefersReducedMotion from '@/hooks/usePrefersReducedMotion'
 import type { CardGridFilter, CardGridSerializableItem } from '@/lib/buildCardGridItems'
 
 function phaseBatch(
@@ -38,7 +36,6 @@ function phaseBatch(
 
 export default function useCardGridRows(items: CardGridSerializableItem[]) {
   const [filter, setFilter] = useState<CardGridFilter>('all')
-  const { reduced: reducedMotion, ready } = usePrefersReducedMotion()
   /**
    * Start in `enter` so SSR HTML already carries the keyframed classes.
    * Animations begin on first paint (not after hydration), which removes the
@@ -53,25 +50,13 @@ export default function useCardGridRows(items: CardGridSerializableItem[]) {
   const prevWantedRef = useRef(wantedSorted)
 
   useLayoutEffect(() => {
-    if (!ready || !reducedMotion) {
-      return
-    }
-
-    setRows(rowsForItems(wantedSorted, 'stay'))
-  }, [ready, reducedMotion, wantedSorted])
-
-  useLayoutEffect(() => {
-    if (reducedMotion) {
-      return
-    }
-
     if (prevWantedRef.current === wantedSorted) {
       return
     }
 
     prevWantedRef.current = wantedSorted
     setRows((previous) => mergeRowsForFilter(previous, wantedSorted))
-  }, [wantedSorted, reducedMotion])
+  }, [wantedSorted])
 
   const enterBatch = useMemo(
     () => phaseBatch(rows, 'enter', cardAnimMs, (row) => row.enterDelayMs ?? 0),

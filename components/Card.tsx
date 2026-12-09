@@ -12,7 +12,7 @@ const cardClassName =
   'group/card block text-inherit no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue'
 
 const mediaImageClassName =
-  'absolute inset-0 h-full w-full transition-transform duration-500 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover/card:scale-[1.02]'
+  'absolute inset-0 h-full w-full transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover/card:scale-[1.02]'
 
 export type CardProps = {
   title: string

@@ -14,10 +14,8 @@ export default function CardGridCard({ row }: Props) {
   const isAnimating = row.phase !== 'stay'
 
   const wrapperClass = cn(
-    row.phase === 'enter' &&
-      'animate-in fade-in slide-in-from-bottom-1 fill-mode-both motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:transform-none',
-    row.phase === 'exit' &&
-      'animate-out fade-out fill-mode-forwards motion-reduce:animate-none motion-reduce:opacity-0 motion-reduce:transform-none',
+    row.phase === 'enter' && 'animate-in fade-in slide-in-from-bottom-1 fill-mode-both',
+    row.phase === 'exit' && 'animate-out fade-out fill-mode-forwards',
     row.phase === 'stay' && 'opacity-100',
     isAnimating && 'will-change-[transform,opacity] [backface-visibility:hidden] [transform:translateZ(0)]',
   )
