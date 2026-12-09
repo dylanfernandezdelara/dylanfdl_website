@@ -38,7 +38,7 @@ export default function CardGridCard({ row }: Props) {
         : undefined
 
   return (
-    <div
+    <li
       key={href}
       className={wrapperClass}
       style={animationStyle}
@@ -49,10 +49,12 @@ export default function CardGridCard({ row }: Props) {
           title={row.item.title}
           href={row.item.href}
           external={row.item.kind === 'artifact'}
-          videoSrc={row.item.videoSrc}
-          posterSrc={row.item.posterSrc}
+          imageSrc={row.item.posterSrc}
+          imageMatte={row.item.kind === 'writing' ? row.item.posterMatte : undefined}
+          videoSrc={row.item.kind === 'writing' ? row.item.videoSrc : undefined}
+          videoWebmSrc={row.item.kind === 'writing' ? row.item.videoWebmSrc : undefined}
         />
       </div>
-    </div>
+    </li>
   )
 }
