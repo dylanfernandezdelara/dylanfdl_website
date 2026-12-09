@@ -1,8 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-
-import { cn } from '@/lib/utils'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 
 type CardVideoProps = {
   src: string
@@ -12,38 +10,49 @@ type CardVideoProps = {
 
 function ignoreAutoplayBlockedError(): void {}
 
-/**
- * Muted looping card video, MP4 only: the one format every browser plays.
- * The element is server-rendered, so the source is in the first paint and
- * nothing waits on hydration. The still image sits underneath as the poster
- * and fallback. Plays regardless of reduced-motion settings (the owner's
- * call: the loop is the content of the card). Plays on screen, pauses off.
- */
-export default function CardVideo({ src, poster, className }: CardVideoProps) {
-  const videoRef = useRef<HTMLVideoElement | null>(null)
+function useAttachAndPlayVideoWhenVisible(
+  videoRef: RefObject<HTMLVideoElement | null>,
+  src: string,
+): boolean {
+  const sourceAttachedRef = useRef(false)
+  const [sourceAttached, setSourceAttached] = useState(false)
 
   useEffect(() => {
     const video = videoRef.current
-    if (!video) return undefined
-    // React sets `muted` only as a property; iOS checks the attribute before allowing autoplay.
-    video.muted = true
-    video.setAttribute('muted', '')
+    if (!video) return
+
+    const attachSource = () => {
+      if (sourceAttachedRef.current) return
+      sourceAttachedRef.current = true
+      video.src = src
+      setSourceAttached(true)
+      video.load()
+    }
 
     const play = () => {
       video.play().catch(ignoreAutoplayBlockedError)
     }
-    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-      play()
-    } else {
-      video.addEventListener('loadeddata', play, { once: true })
+
+    const playWhenReady = () => {
+      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        play()
+      } else {
+        video.addEventListener('loadeddata', play, { once: true })
+      }
     }
 
-    if (typeof IntersectionObserver === 'undefined') return undefined
+    if (typeof IntersectionObserver === 'undefined') {
+      attachSource()
+      playWhenReady()
+      return
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            play()
+            attachSource()
+            playWhenReady()
           } else {
             video.pause()
           }
@@ -51,24 +60,30 @@ export default function CardVideo({ src, poster, className }: CardVideoProps) {
       },
       { rootMargin: '200px 0px', threshold: 0.01 },
     )
+
     observer.observe(video)
-    return () => observer.disconnect()
-  }, [])
+    return () => {
+      observer.disconnect()
+    }
+  }, [src, videoRef])
+
+  return sourceAttached
+}
+
+export default function CardVideo({ src, poster, className }: CardVideoProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+  const sourceAttached = useAttachAndPlayVideoWhenVisible(videoRef, src)
 
   return (
     <video
       ref={videoRef}
-      autoPlay
       muted
       loop
       playsInline
-      preload="auto"
+      preload="none"
       poster={poster}
-      aria-hidden
-      tabIndex={-1}
-      className={cn(className, 'transition-transform duration-500 ease-out')}
-    >
-      <source src={src} type="video/mp4" />
-    </video>
+      className={className}
+      data-source-attached={sourceAttached ? 'true' : undefined}
+    />
   )
 }

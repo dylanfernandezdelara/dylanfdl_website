@@ -106,12 +106,12 @@ describe('CardGridCard', () => {
 
     const video = container.querySelector('video')
     expect(video).not.toBeNull()
-    expect(video?.autoplay).toBe(true)
     expect(video?.muted).toBe(true)
     expect(video?.loop).toBe(true)
     expect(video?.hasAttribute('playsinline')).toBe(true)
-    const sources = Array.from(container.querySelectorAll('source')).map((s) => s.getAttribute('src'))
-    expect(sources).toEqual(['/writing/projects/example/card-loop.mp4'])
+    // No <source> children and no autoplay attribute: the component attaches
+    // the src itself when the card first becomes visible, then plays.
+    expect(container.querySelectorAll('source')).toHaveLength(0)
     expect(container.querySelector('img')?.getAttribute('src')).toBe(
       '/writing/projects/example/before-after.jpg',
     )
