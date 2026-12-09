@@ -150,7 +150,6 @@ export function parseContentFrontMatter(
     cardImage: optionalString(frontMatter, 'cardImage'),
     cardImageMatte: optionalString(frontMatter, 'cardImageMatte'),
     cardVideo: optionalString(frontMatter, 'cardVideo'),
-    cardVideoWebm: optionalString(frontMatter, 'cardVideoWebm'),
     ogImage: optionalString(frontMatter, 'ogImage'),
   }
 

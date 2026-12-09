@@ -54,7 +54,6 @@ topics: ["interfaces", "ai"]
 cardImage: "/writing/notes/my-slug/card.png" # shown 16:9, cropped to fill
 # cardImageMatte: "#fcf8ef" # optional: show the whole image on this colour instead of cropping
 # cardVideo: "/writing/notes/my-slug/card-loop.mp4" # optional: muted 16:9 loop over cardImage; reduced motion shows cardImage only
-# cardVideoWebm: "/writing/notes/my-slug/card-loop.webm" # optional: smaller WebM of cardVideo
 ogImage: "/writing/notes/my-slug/og.png"
 ```
 

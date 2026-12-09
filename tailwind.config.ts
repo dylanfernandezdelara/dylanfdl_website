@@ -69,7 +69,6 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          'var(--font-allo)',
           'ui-sans-serif',
           'system-ui',
           'sans-serif',
@@ -78,7 +77,7 @@ const config: Config = {
           "'Segoe UI Symbol'",
           "'Noto Color Emoji'",
         ],
-        serif: ['var(--font-allo)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-lora)', 'ui-serif', 'Georgia', 'serif'],
         mono: [
           'var(--font-geist-mono)',
           'ui-monospace',

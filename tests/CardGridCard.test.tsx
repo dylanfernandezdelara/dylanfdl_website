@@ -38,7 +38,6 @@ const project: CardGridSerializableItem = {
 const videoProject: CardGridSerializableItem = {
   ...project,
   videoSrc: '/writing/projects/example/card-loop.mp4',
-  videoWebmSrc: '/writing/projects/example/card-loop.webm',
 }
 
 function mockReducedMotion(reduce: boolean) {
@@ -112,20 +111,16 @@ describe('CardGridCard', () => {
     expect(video?.loop).toBe(true)
     expect(video?.hasAttribute('playsinline')).toBe(true)
     const sources = Array.from(container.querySelectorAll('source')).map((s) => s.getAttribute('src'))
-    expect(sources).toEqual([
-      '/writing/projects/example/card-loop.webm',
-      '/writing/projects/example/card-loop.mp4',
-    ])
+    expect(sources).toEqual(['/writing/projects/example/card-loop.mp4'])
     expect(container.querySelector('img')?.getAttribute('src')).toBe(
       '/writing/projects/example/before-after.jpg',
     )
   })
 
-  it('shows only the still image under reduced motion', () => {
-    mockReducedMotion(true)
+  it('carries the card-video class the reduced-motion CSS rule hides, over the still image', () => {
     const { container } = render(<CardGridCard row={row(videoProject)} />)
 
-    expect(container.querySelector('video')).toBeNull()
+    expect(container.querySelector('video')?.classList.contains('card-video')).toBe(true)
     expect(container.querySelector('img')?.getAttribute('src')).toBe(
       '/writing/projects/example/before-after.jpg',
     )

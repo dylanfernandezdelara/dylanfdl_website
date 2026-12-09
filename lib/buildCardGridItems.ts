@@ -16,7 +16,6 @@ export type CardGridSerializableItem =
       dateLabel: string
       href: string
       videoSrc?: string
-      videoWebmSrc?: string
       posterSrc?: string
       posterMatte?: string
     }
@@ -94,7 +93,6 @@ export function buildCardGridItems(): CardGridSerializableItem[] {
     dateLabel: formatContentDateCardGrid(entry.date),
     href: contentCanonicalPath(entry.kind, entry.slug),
     videoSrc: entry.cardVideo,
-    videoWebmSrc: entry.cardVideoWebm,
     posterSrc: entry.cardImage,
     posterMatte: entry.cardImageMatte,
   }))
