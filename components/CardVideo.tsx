@@ -16,8 +16,8 @@ function ignoreAutoplayBlockedError(): void {}
  * Muted looping card video, MP4 only: the one format every browser plays.
  * The element is server-rendered, so the source is in the first paint and
  * nothing waits on hydration. The still image sits underneath as the poster
- * and fallback; under reduced motion CSS hides the video (.card-video in
- * globals.css) and the still is all that shows. Plays on screen, pauses off.
+ * and fallback. Plays regardless of reduced-motion settings (the owner's
+ * call: the loop is the content of the card). Plays on screen, pauses off.
  */
 export default function CardVideo({ src, poster, className }: CardVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null)
@@ -66,7 +66,7 @@ export default function CardVideo({ src, poster, className }: CardVideoProps) {
       poster={poster}
       aria-hidden
       tabIndex={-1}
-      className={cn(className, 'card-video transition-transform duration-500 ease-out')}
+      className={cn(className, 'transition-transform duration-500 ease-out')}
     >
       <source src={src} type="video/mp4" />
     </video>

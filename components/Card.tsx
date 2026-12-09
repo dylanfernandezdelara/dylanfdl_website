@@ -21,7 +21,7 @@ export type CardProps = {
   imageSrc?: string
   /** When set, the whole image is shown on this colour instead of being cropped. */
   imageMatte?: string
-  /** Muted loop shown over the image; the image stays as poster and reduced-motion fallback. */
+  /** Muted loop shown over the image; the image stays as poster and fallback. */
   videoSrc?: string
 }
 

@@ -8,12 +8,6 @@
   box-sizing: border-box;
 }
 
-/* Reduced motion: the card video never shows; the still image under it does. */
-@media (prefers-reduced-motion: reduce) {
-  .card-video {
-    display: none;
-  }
-}
 
 html {
   font-size: 16px;
