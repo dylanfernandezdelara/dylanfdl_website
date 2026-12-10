@@ -112,6 +112,11 @@ export const CONTACT_LINKS = [
     href: 'https://www.linkedin.com/in/dylan-fernandez-de-lara-219b821a6',
     sameAs: true,
   },
+  {
+    label: 'Claude',
+    href: 'https://claude.ai/u/grep',
+    sameAs: true,
+  },
 ] as const satisfies readonly ContactLink[]
 
 export const SAME_AS = CONTACT_LINKS.filter(
