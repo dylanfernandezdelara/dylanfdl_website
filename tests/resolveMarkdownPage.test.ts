@@ -10,7 +10,7 @@ describe('resolveMarkdownPage', () => {
     expect(page.status).toBe(200)
     expect(page.body).toContain('# Dylan Fernandez de Lara')
     expect(page.body).toContain('I am an optimist.')
-    expect(page.body).toContain('I am a Senior Software Engineer at Instagram.')
+    expect(page.body).toContain('Currently, I am a Senior Software Engineer at Instagram.')
     expect(page.body).toContain('Before that, I scaled crash infrastructure for Meta Glasses.')
     expect(page.body).not.toContain('Muse Spark 1.2')
     expect(page.body).toContain('## Notes')

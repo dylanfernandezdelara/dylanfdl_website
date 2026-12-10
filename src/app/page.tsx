@@ -57,7 +57,7 @@ export default function HomePage() {
             I am an{'\u00A0'}<OptimistText />
           </p>
           <p className="mb-4">
-            I am a {PERSON_ROLE} at {EMPLOYER_NAME}.
+            Currently, I am a {PERSON_ROLE} at {EMPLOYER_NAME}.
           </p>
           <p className="mb-4">
             Previously, I did post-training at{' '}
