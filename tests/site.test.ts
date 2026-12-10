@@ -81,7 +81,7 @@ describe('site', () => {
   })
 
   it('does not list a Cursor profile', () => {
-    expect(CONTACT_LINKS.map((link) => link.label)).toEqual(['GitHub', 'Email', 'X', 'LinkedIn'])
+    expect(CONTACT_LINKS.map((link) => link.label)).toEqual(['GitHub', 'Email', 'X', 'LinkedIn', 'Claude'])
     expect([...SAME_AS, ...REL_ME_URLS].join('\n')).not.toContain('cursor.com')
   })
 
