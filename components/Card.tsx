@@ -19,10 +19,7 @@ export type CardProps = {
   href: string
   external?: boolean
   imageSrc?: string
-  /**
-   * Set when the image already carries its own matte (this colour). The media is
-   * scaled up to crop that matte so the card's shared matte frames it instead.
-   */
+  /** When set, the whole image is shown on this colour inside the inset instead of being cropped. */
   imageMatte?: string
   /** Muted loop shown over the image; the image stays as poster and fallback. */
   videoSrc?: string
@@ -39,27 +36,28 @@ export default function Card({
   const inner = (
     <>
       <div className="rounded-[10px] bg-bg2 p-4">
-        <div className="relative aspect-video w-full overflow-hidden rounded bg-bg4">
-          <div className={cn('absolute inset-0', imageMatte && 'scale-[1.24]')}>
-            {imageSrc ? (
-              // Static file at a fixed aspect frame; plain img keeps the grid free of loader config.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={imageSrc}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className={cn(mediaImageClassName, 'object-cover')}
-              />
-            ) : null}
-            {videoSrc ? (
-              <CardVideo
-                src={videoSrc}
-                poster={imageSrc}
-                className={cn(mediaImageClassName, 'object-cover')}
-              />
-            ) : null}
-          </div>
+        <div
+          className={cn('relative aspect-video w-full overflow-hidden rounded', !imageMatte && 'bg-bg4')}
+          style={imageMatte ? { backgroundColor: imageMatte } : undefined}
+        >
+          {imageSrc ? (
+            // Static file at a fixed aspect frame; plain img keeps the grid free of loader config.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={imageSrc}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className={cn(mediaImageClassName, imageMatte ? 'object-contain' : 'object-cover')}
+            />
+          ) : null}
+          {videoSrc ? (
+            <CardVideo
+              src={videoSrc}
+              poster={imageSrc}
+              className={cn(mediaImageClassName, 'object-cover')}
+            />
+          ) : null}
         </div>
       </div>
       <div className="mt-3 text-sm font-medium leading-6">

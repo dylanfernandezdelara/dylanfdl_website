@@ -82,20 +82,14 @@ describe('CardGridCard', () => {
     expect(img?.className).toContain('object-cover')
   })
 
-  it("crops a project image's own matte so the shared card matte frames it", () => {
+  it('shows a matted project image whole on its matte colour', () => {
     const { container } = render(<CardGridCard row={row(project)} />)
 
     const link = screen.getByRole('link', { name: /Example project/ })
     expect(link.textContent).toBe('Example project')
     const img = container.querySelector('img')
-    expect(img?.className).toContain('object-cover')
-    expect(img?.parentElement?.className).toContain('scale-[1.24]')
-  })
-
-  it('does not scale images that have no matte of their own', () => {
-    const { container } = render(<CardGridCard row={row(music)} />)
-
-    expect(container.querySelector('img')?.parentElement?.className).not.toContain('scale-')
+    expect(img?.className).toContain('object-contain')
+    expect((img?.parentElement as HTMLElement).style.backgroundColor).not.toBe('')
   })
 
   it('keeps the media frame for items without an image', () => {
