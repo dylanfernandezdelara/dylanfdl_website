@@ -119,7 +119,7 @@ describe('layoutGrid', () => {
     expect(tabs).not.toMatch(/(^|[\s"'`])py-2([\s"'`]|$)/)
     expect(card).toContain('aspect-video')
     expect(card).toContain('mt-3')
-    expect(card).not.toContain('rounded')
+    expect(card).toContain('bg-bg2 p-4')
     expect(card).not.toContain('shadow')
     expect(card).not.toMatch(/\bborder(-[a-z0-9]+)?\b/)
     expect(card).toContain('leading-6')

@@ -82,7 +82,7 @@ describe('CardGridCard', () => {
     expect(img?.className).toContain('object-cover')
   })
 
-  it('contains a matted project image instead of cropping it', () => {
+  it('shows a matted project image whole on its matte colour', () => {
     const { container } = render(<CardGridCard row={row(project)} />)
 
     const link = screen.getByRole('link', { name: /Example project/ })
