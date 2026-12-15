@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 
 import ArticleToc from '@/components/article/ArticleToc'
 import ProjectMeta from '@/components/article/ProjectMeta'
+import SiteFooter from '@/components/SiteFooter'
 import type { ContentEntry } from '@/lib/content'
 import { PERSON_NAME } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -47,6 +48,10 @@ export default function ArticleShell({ entry, children }: ArticleShellProps) {
           </header>
 
           <div className="article-shell__body">{children}</div>
+
+          <footer className="article-shell__footer">
+            <SiteFooter />
+          </footer>
         </article>
       </div>
     </div>

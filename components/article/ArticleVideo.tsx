@@ -15,9 +15,10 @@ type ArticleVideoProps = {
 }
 
 /**
- * Autoplays while on screen (unless the reader prefers reduced motion) and uses the browser's
- * native controls, which appear on hover. Once the reader pauses it, scrolling away and back
- * doesn't start it again.
+ * Autoplays while on screen (unless the reader prefers reduced motion). The clips are silent
+ * loops, so instead of the browser's control bar there is one small pause/play button: shown
+ * on hover or focus, and always while paused. Once the reader pauses it, scrolling away and
+ * back doesn't start it again.
  */
 export default function ArticleVideo({
   src,
@@ -29,6 +30,7 @@ export default function ArticleVideo({
 }: ArticleVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [visible, setVisible] = useState(false)
+  const [paused, setPaused] = useState(true)
   const userPaused = useRef(false)
   const pausingForScroll = useRef(false)
   const { reduced, ready } = usePrefersReducedMotion()
@@ -49,11 +51,14 @@ export default function ArticleVideo({
     const onPause = () => {
       if (pausingForScroll.current) {
         pausingForScroll.current = false
+        setPaused(true)
         return
       }
+      setPaused(true)
       if (!node.ended) userPaused.current = true
     }
     const onPlay = () => {
+      setPaused(false)
       userPaused.current = false
     }
 
@@ -91,8 +96,18 @@ export default function ArticleVideo({
     })
   }, [ready, reduced, visible])
 
+  const togglePlayback = () => {
+    const node = videoRef.current
+    if (!node) return
+    if (node.paused) {
+      void node.play().catch(() => {})
+    } else {
+      node.pause()
+    }
+  }
+
   return (
-    <div className={cn('article-video', className)}>
+    <div className={cn('article-video', paused && 'is-paused', className)}>
       <video
         ref={videoRef}
         src={src}
@@ -103,8 +118,23 @@ export default function ArticleVideo({
         muted={muted}
         loop={loop}
         preload="metadata"
-        controls
       />
+      <button
+        type="button"
+        className="article-video__toggle"
+        onClick={togglePlayback}
+        aria-label={paused ? 'Play video' : 'Pause video'}
+      >
+        {paused ? (
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M5 3.5v9l7.5-4.5z" fill="currentColor" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z" fill="currentColor" />
+          </svg>
+        )}
+      </button>
     </div>
   )
 }

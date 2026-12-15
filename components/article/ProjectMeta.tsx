@@ -1,6 +1,4 @@
-import ExternalLink from '@/components/ExternalLink'
-import GitHubIcon from '@/components/icons/GitHubIcon'
-import type { ContentEntry } from '@/lib/content'
+import { formatContentDate, type ContentEntry } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
 type ProjectMetaProps = {
@@ -8,32 +6,38 @@ type ProjectMetaProps = {
   className?: string
 }
 
+/**
+ * One quiet line under the title: the date, then any project links as words.
+ * Dates live here, on the writing page, never on the homepage cards.
+ */
 export default function ProjectMeta({ entry, className }: ProjectMetaProps) {
-  if (entry.kind !== 'projects' || (!entry.liveUrl && !entry.repositoryUrl)) {
-    return null
-  }
+  const links =
+    entry.kind === 'projects'
+      ? [
+          entry.liveUrl ? { href: entry.liveUrl, label: 'Visit project' } : null,
+          entry.repositoryUrl ? { href: entry.repositoryUrl, label: 'Source on GitHub' } : null,
+        ].filter((link): link is { href: string; label: string } => link !== null)
+      : []
 
   return (
-    <div className={cn('article-project-meta', className)}>
-      <div className="article-project-meta__actions">
-        {entry.liveUrl ? (
-          <ExternalLink href={entry.liveUrl} className="article-project-meta__cta">
-            Visit project
-          </ExternalLink>
-        ) : null}
-        {entry.repositoryUrl ? (
+    <p className={cn('article-project-meta', className)}>
+      <time dateTime={entry.date}>{formatContentDate(entry.date)}</time>
+      {links.map((link) => (
+        <span key={link.href} className="article-project-meta__item">
+          <span className="article-project-meta__sep" aria-hidden="true">
+            ·
+          </span>
           <a
-            href={entry.repositoryUrl}
+            href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Source code on GitHub (opens in new tab)"
-            title="Source code on GitHub"
-            className="inline-flex items-center text-fg3 transition-colors duration-150 hover:text-fg0"
+            className="article-project-meta__link"
           >
-            <GitHubIcon className="size-5" />
+            {link.label}
+            <span className="sr-only"> (opens in new tab)</span>
           </a>
-        ) : null}
-      </div>
-    </div>
+        </span>
+      ))}
+    </p>
   )
 }

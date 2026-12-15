@@ -82,6 +82,48 @@
   object-fit: cover;
 }
 
+.article-video__toggle {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--article-duration-ui) var(--article-ease-out);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.article-video__toggle svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.article-video:hover .article-video__toggle,
+.article-video.is-paused .article-video__toggle,
+.article-video__toggle:focus-visible {
+  opacity: 1;
+}
+
+.article-video__toggle:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* No hover on touch screens: keep the button faintly visible so it can be found. */
+@media (hover: none) {
+  .article-video__toggle {
+    opacity: 0.7;
+  }
+}
+
 .article-rough__toggle {
   position: absolute;
   right: 0.65rem;

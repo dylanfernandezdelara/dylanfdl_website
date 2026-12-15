@@ -27,6 +27,7 @@ function extractText(node: ReactNode): string {
 export default function CodeBlock({ children, className, ...rest }: CodeBlockProps) {
   const [copied, setCopied] = useState(false)
   const language = rest['data-language']
+  const showLanguage = Boolean(language && language !== 'text')
   const text = extractText(children).replace(/\n$/, '')
 
   async function handleCopy() {
@@ -41,8 +42,10 @@ export default function CodeBlock({ children, className, ...rest }: CodeBlockPro
 
   return (
     <div className="article-code">
-      <div className="article-code__toolbar">
-        <span className="article-code__lang">{language || 'code'}</span>
+      <div className={cn('article-code__toolbar', !showLanguage && 'article-code__toolbar--bare')}>
+        {showLanguage ? (
+          <span className="article-code__lang">{language}</span>
+        ) : null}
         <button
           type="button"
           className={cn('article-code__copy', copied && 'is-copied')}
