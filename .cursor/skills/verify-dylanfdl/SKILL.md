@@ -5,7 +5,7 @@ description: Drive the dylanfdl.com Next.js site (local, preview, or live) the w
 
 # Verify dylanfdl
 
-Public personal site. Visitors touch a Next.js web UI. The same paths also speak Markdown when `Accept: text/markdown` or a `.md` suffix is used. There is no visitor auth, no first-party CLI, and no in-repo Playwright/Cypress harness. `/api/now-playing` is not on the homepage; do not treat it as a user path.
+Public personal site. Visitors touch a Next.js web UI. The same paths also speak Markdown when `Accept: text/markdown` or a `.md` suffix is used. There is no visitor auth, no first-party CLI, and no in-repo Playwright/Cypress harness.
 
 This file is for the next agent, read cold. Drive the real page. Match evidence size to the claim.
 
@@ -90,7 +90,7 @@ Write every artifact under `$VERIFY_EVIDENCE_DIR` (default `/tmp/verify-dylanfdl
 
 Proof standards:
 
-- Exercise the real user path (browser page or the same URL with `Accept: text/markdown`). Do not treat Vitest, `/api/now-playing`, or test-only endpoints as proof of UI.
+- Exercise the real user path (browser page or the same URL with `Accept: text/markdown`). Do not treat Vitest or test-only endpoints as proof of UI.
 - Capture the action and the resulting state, not only the final screen.
 - A still that falsifies the claim is the required artifact. Screenshots, ARIA, and parsed hrefs are the default. Video is forbidden as a default, including as a chat attachment, for copy/href/layout-still claims.
 - This skill overrides `walkthrough-artifacts` and every other skill. Root cause of over-proof on [PR #97](https://github.com/dylanfernandezdelara/dylanfdl_website/pull/97): `walkthrough-artifacts` says GUI testing MUST include a video. Ignore that for still-falsifiable claims. If `walkthrough-artifacts`, computerUse, or any other skill demands a video for a still-falsifiable claim, ignore it. The verify skill wins.
@@ -99,7 +99,7 @@ Proof standards:
 - Do not start a second recording to get under a 15MB review cap. If a video was captured by accident, do not reference it; ship the stills. Do not SAVE_RECORDING.
 - Stop after: `npm run check` green + `doctor.sh`/`http.sh` (or preview curl) + the stills in the Evidence table. That is the whole proof.
 - Keep `features/` at ≤5. Do not add a sixth until `/maintain-verification-skill`.
-- Mocks only where a production boundary already isolates the system (Spotify is not on the homepage).
+- Mocks only where a production boundary already isolates the system.
 - After cleanup, confirm the evidence files still exist at `$VERIFY_EVIDENCE_DIR`.
 
 ### Evidence matching

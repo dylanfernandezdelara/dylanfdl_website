@@ -43,7 +43,7 @@ export const PRIVACY_DOCUMENT = {
   paragraphs: [
     `This is a personal website. I do not sell accounts, run ads, or operate a customer database. Pages are public HTML. I want a visitor or an agent to know what is stored, what is not, and how to ask a question.`,
     `The site stores a theme preference in your browser localStorage so light or dark mode can persist on this device. That value never leaves your browser through this site. There is no signup, no comment system, and no marketing list.`,
-    `A now-playing widget may show music I am listening to. That integration uses my own Spotify credentials on the server. Visitors are not asked to log in, and the site does not collect Spotify accounts from readers. External links to GitHub, X, LinkedIn, YouTube, Meta, and similar hosts are ordinary links; those services have their own policies.`,
+    `External links to GitHub, X, LinkedIn, YouTube, Meta, and similar hosts are ordinary links; those services have their own policies.`,
     `I do not sell personal information. Server and host logs from the deployment platform may include standard request metadata such as IP address and user agent for security and reliability. If you want a page removed, a correction, or a question answered about this policy, email ${CONTACT_EMAIL} and say that it is a privacy request. This page is the privacy statement for ${SITE_URL}.`,
   ],
 } as const satisfies SiteDocument
