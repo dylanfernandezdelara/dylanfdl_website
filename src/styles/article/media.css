@@ -69,6 +69,28 @@
   height: auto;
 }
 
+.article-image--dark {
+  display: none;
+}
+
+html.dark .article-image--light {
+  display: none;
+}
+
+html.dark .article-image--dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .article-image--light {
+    display: none;
+  }
+
+  :root:not(.light) .article-image--dark {
+    display: block;
+  }
+}
+
 .article-video {
   position: relative;
 }
