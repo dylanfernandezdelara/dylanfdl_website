@@ -20,7 +20,7 @@ html {
    Breakpoints retune these tokens rather than overriding properties. */
 .article-page {
   --article-page-pad-x: 1rem;
-  --article-toc-width: 11rem;
+  --article-toc-width: 13rem;
   --article-toc-gap: 2rem;
   --article-measure: 33rem;
   --article-title-block-offset: 3rem;

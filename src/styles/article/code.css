@@ -18,6 +18,19 @@
   border-bottom: 1px solid var(--bg2);
 }
 
+/* With no language to name, the bar collapses to just Copy, floating in the corner. */
+.article-code {
+  position: relative;
+}
+
+.article-code__toolbar--bare {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 2.5rem;
+  border-bottom: 0;
+}
+
 .article-code__lang {
   font-size: 0.75rem;
   color: var(--fg3);
@@ -25,6 +38,7 @@
 }
 
 .article-code__copy {
+  margin-left: auto;
   border: 0;
   background: transparent;
   color: var(--fg3);

@@ -1,41 +1,29 @@
+/* Date and project links on one 24px line, so the body below stays on the 8px grid. */
 .article-project-meta {
-  margin-top: 1rem;
-  /* A 24px row keeps the body that follows on the 8px grid (the icon is 20px). */
-  min-height: 1.5rem;
+  margin: 0.5rem 0 0;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: var(--fg3);
 }
 
-.article-project-meta__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
-}
-
-.article-project-meta__cta {
+.article-project-meta__item {
   display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  transition: transform var(--article-duration-ui) var(--article-ease-out);
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
-.article-project-meta__cta::after {
-  content: '→';
-  display: inline-block;
-  transition: transform var(--article-duration-ui) var(--article-ease-out);
+.article-project-meta__link {
+  color: var(--fg3);
+  text-decoration: underline;
+  text-decoration-color: var(--bg4);
+  text-underline-offset: 3px;
+  transition: color var(--article-duration-fast) var(--article-ease-out);
 }
 
-@media (hover: hover) {
-  .article-project-meta__cta:hover {
-    transform: translateX(1px);
-  }
-
-  .article-project-meta__cta:hover::after {
-    transform: translateX(3px);
-  }
+.article-project-meta__link:hover {
+  color: var(--fg0);
 }
-

@@ -9,6 +9,8 @@ type ArticleImageProps = {
   height?: number
   priority?: boolean
   className?: string
+  /** Version shown in dark mode, for images with a light background baked in. */
+  darkSrc?: string
 }
 
 export default function ArticleImage({
@@ -18,16 +20,32 @@ export default function ArticleImage({
   height = 900,
   priority = false,
   className,
+  darkSrc,
 }: ArticleImageProps) {
-  return (
+  const sizes = '(max-width: 768px) 100vw, min(840px, 100vw)'
+  const image = (imageSrc: string, variant?: 'light' | 'dark') => (
     <Image
-      src={src}
-      alt={alt}
+      src={imageSrc}
+      alt={variant === 'dark' ? '' : alt}
+      aria-hidden={variant === 'dark' ? true : undefined}
       width={width}
       height={height}
       priority={priority}
-      className={cn('article-image', className)}
-      sizes="(max-width: 768px) 100vw, min(840px, 100vw)"
+      className={cn('article-image', variant && `article-image--${variant}`, className)}
+      sizes={sizes}
     />
+  )
+
+  if (!darkSrc) {
+    return image(src)
+  }
+
+  // Both are in the markup and CSS shows the one that matches the theme, so the
+  // swap follows the theme toggle and the system setting with no flash.
+  return (
+    <>
+      {image(src, 'light')}
+      {image(darkSrc, 'dark')}
+    </>
   )
 }

@@ -77,7 +77,7 @@
 }
 
 .article-shell__body strong {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--fg0);
 }
 
@@ -90,6 +90,14 @@
   margin-bottom: var(--article-paragraph-gap);
   padding-left: 1.25rem;
   list-style-position: outside;
+}
+
+/* With room in the margin, markers hang outside the column so list text starts
+   on the same edge as the paragraphs around it. Nested lists still indent. */
+@media (min-width: 640px) {
+  .article-shell__body > :is(ul, ol) {
+    padding-left: 0;
+  }
 }
 
 /* Tailwind's preflight strips list markers; put them back for prose. */
@@ -115,6 +123,11 @@
   color: var(--fg1);
 }
 
+/* The list's own margin spaces it from what follows, like a paragraph's. */
+.article-shell__body li:last-child {
+  margin-bottom: 0;
+}
+
 .article-shell__body blockquote {
   border-left: 2px solid var(--bg2);
   padding-left: 1.5rem;
@@ -126,10 +139,10 @@
 .article-shell__body :not(pre) > code {
   font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.9em;
-  background-color: var(--bg1);
+  background-color: var(--bg2);
   color: var(--purple);
-  padding: 0.2em 0.4em;
-  border: 1px solid var(--bg2);
+  padding: 0.1em 0.3em;
+  border-radius: 0.25rem;
   /* The mono font's taller metrics would grow the line box past 24px and push
      everything below off the rhythm; padding and border don't affect it. */
   line-height: 1;
