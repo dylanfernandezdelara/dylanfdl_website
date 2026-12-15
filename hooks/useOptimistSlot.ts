@@ -180,7 +180,7 @@ export default function useOptimistSlot({
       controllerRef.current?.destroy()
       controllerRef.current = null
     }
-  }, [ready, text, delayMultiplier, prefersReducedMotion])
+  }, [ready, text, delayMultiplier, prefersReducedMotion, captureRestPhase])
 
   return { slotRef, isBusy, restPhaseMs, roll }
 }
