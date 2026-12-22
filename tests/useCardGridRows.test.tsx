@@ -57,16 +57,16 @@ describe('useCardGridRows', () => {
     vi.unstubAllGlobals()
   })
 
-  it('SSRs the initial grid in enter phase with staggered delays', () => {
+  it('SSRs the first card in place and the rest entering with staggered delays', () => {
     const { result } = renderHook(() => useCardGridRows(items))
 
     expect(result.current.activeRows.map((row) => row.phase)).toEqual([
-      'enter',
+      'stay',
       'enter',
       'enter',
     ])
     expect(result.current.activeRows.map((row) => row.enterDelayMs)).toEqual([
-      0,
+      undefined,
       cardStaggerMs,
       cardStaggerMs * 2,
     ])
@@ -75,9 +75,9 @@ describe('useCardGridRows', () => {
   it('keeps the initial enter sequence without rewriting on ready', () => {
     const { result } = renderHook(() => useCardGridRows(items))
 
-    expect(result.current.activeRows.every((row) => row.phase === 'enter')).toBe(true)
+    expect(result.current.activeRows.slice(1).every((row) => row.phase === 'enter')).toBe(true)
     expect(result.current.activeRows.map((row) => row.enterDelayMs)).toEqual([
-      0,
+      undefined,
       cardStaggerMs,
       cardStaggerMs * 2,
     ])
@@ -100,7 +100,7 @@ describe('useCardGridRows', () => {
 
     // The grid deliberately ignores reduced motion (owner's direction):
     // rows enter with the same animation as for anyone else.
-    expect(result.current.activeRows.every((row) => row.phase === 'enter')).toBe(true)
+    expect(result.current.activeRows.slice(1).every((row) => row.phase === 'enter')).toBe(true)
   })
 
   it('merges filter changes after mount', () => {
@@ -116,6 +116,19 @@ describe('useCardGridRows', () => {
     ])
     expect(result.current.exitRows).toHaveLength(1)
     expect(result.current.exitRows[0]?.item.href).toBe('/projects/c')
+  })
+
+  it('fades in every card, including the first, when a filter brings cards back', () => {
+    const { result } = renderHook(() => useCardGridRows(items))
+
+    act(() => {
+      result.current.selectFilter('notes')
+    })
+    act(() => {
+      result.current.selectFilter('all')
+    })
+
+    expect(result.current.activeRows.map((row) => row.phase)).toEqual(['enter', 'enter', 'enter'])
   })
 
   it('keeps an empty category filter selected', () => {
