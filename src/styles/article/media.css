@@ -97,6 +97,7 @@ html.dark .article-image--dark {
 
 /* 66:37 is 16:9 snapped to 528 x 296, an 8px multiple (crops one pixel row). */
 .article-video__el {
+  position: relative;
   display: block;
   width: 100%;
   height: auto;

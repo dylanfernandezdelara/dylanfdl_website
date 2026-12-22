@@ -5,9 +5,10 @@ import { cn } from '@/lib/utils'
 
 type Props = {
   row: GridRow
+  priority?: boolean
 }
 
-export default function CardGridCard({ row }: Props) {
+export default function CardGridCard({ row, priority }: Props) {
   const href = itemKey(row.item)
   const enterDelay = row.enterDelayMs ?? 0
   const exitDelay = row.exitDelayMs ?? 0
@@ -50,6 +51,7 @@ export default function CardGridCard({ row }: Props) {
           imageSrc={row.item.posterSrc}
           imageMatte={row.item.kind === 'writing' ? row.item.posterMatte : undefined}
           videoSrc={row.item.videoSrc}
+          priority={priority}
         />
       </div>
     </li>

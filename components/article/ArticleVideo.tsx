@@ -1,8 +1,11 @@
 'use client'
 
+import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
 import usePrefersReducedMotion from '@/hooks/usePrefersReducedMotion'
+import { afterPageLoad } from '@/lib/afterPageLoad'
+import { ARTICLE_MEDIA_SIZES } from '@/lib/articleMedia'
 import { cn } from '@/lib/utils'
 
 type ArticleVideoProps = {
@@ -12,6 +15,8 @@ type ArticleVideoProps = {
   className?: string
   loop?: boolean
   muted?: boolean
+  /** Load the poster first; for a video at the top of the article. */
+  priority?: boolean
 }
 
 /**
@@ -27,6 +32,7 @@ export default function ArticleVideo({
   className,
   loop = true,
   muted = true,
+  priority = false,
 }: ArticleVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [visible, setVisible] = useState(false)
@@ -62,10 +68,11 @@ export default function ArticleVideo({
       userPaused.current = false
     }
 
-    observer.observe(node)
+    const cancelObserve = afterPageLoad(() => observer.observe(node))
     node.addEventListener('pause', onPause)
     node.addEventListener('play', onPlay)
     return () => {
+      cancelObserve()
       observer.disconnect()
       node.removeEventListener('pause', onPause)
       node.removeEventListener('play', onPlay)
@@ -108,16 +115,28 @@ export default function ArticleVideo({
 
   return (
     <div className={cn('article-video', paused && 'is-paused', className)}>
+      {/* Under the video, which is transparent until its first frame. Unlike the poster
+          attribute, this gets resized for the screen. */}
+      {poster ? (
+        <Image
+          src={poster}
+          alt=""
+          fill
+          sizes={ARTICLE_MEDIA_SIZES}
+          priority={priority}
+          fetchPriority={priority ? 'high' : undefined}
+          className="object-cover"
+        />
+      ) : null}
       <video
         ref={videoRef}
         src={src}
-        poster={poster}
         aria-label={alt || undefined}
         className="article-video__el"
         playsInline
         muted={muted}
         loop={loop}
-        preload="metadata"
+        preload={poster ? 'none' : 'metadata'}
       />
       <button
         type="button"

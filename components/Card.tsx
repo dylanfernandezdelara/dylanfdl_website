@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import CardVideo from '@/components/CardVideo'
@@ -14,6 +15,12 @@ const cardClassName =
 const mediaImageClassName =
   'absolute inset-0 h-full w-full transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover/card:scale-[1.02]'
 
+/**
+ * One column minus page and matte padding on phones; half the 52rem grid from 640px.
+ * Plain vw: next/image can't read calc() and would list every width it knows.
+ */
+const mediaImageSizes = '(max-width: 639px) 85vw, 372px'
+
 export type CardProps = {
   title: string
   href: string
@@ -23,6 +30,8 @@ export type CardProps = {
   imageMatte?: string
   /** Muted loop shown over the image; the image stays as poster and fallback. */
   videoSrc?: string
+  /** Load the image first; for the card most likely to be on screen at page load. */
+  priority?: boolean
 }
 
 export default function Card({
@@ -32,6 +41,7 @@ export default function Card({
   imageSrc,
   imageMatte,
   videoSrc,
+  priority = false,
 }: CardProps) {
   const inner = (
     <>
@@ -41,20 +51,19 @@ export default function Card({
           style={imageMatte ? { backgroundColor: imageMatte } : undefined}
         >
           {imageSrc ? (
-            // Static file at a fixed aspect frame; plain img keeps the grid free of loader config.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <Image
               src={imageSrc}
               alt=""
-              loading="lazy"
-              decoding="async"
+              fill
+              sizes={mediaImageSizes}
+              priority={priority}
+              fetchPriority={priority ? 'high' : undefined}
               className={cn(mediaImageClassName, imageMatte ? 'object-contain' : 'object-cover')}
             />
           ) : null}
           {videoSrc ? (
             <CardVideo
               src={videoSrc}
-              poster={imageSrc}
               className={cn(mediaImageClassName, 'object-cover')}
             />
           ) : null}
