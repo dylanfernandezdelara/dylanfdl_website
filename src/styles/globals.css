@@ -32,11 +32,17 @@ html.dark {
   color-scheme: dark;
 }
 
+html.theme-switching,
+html.theme-switching * {
+  transition: none !important;
+}
+
 /* Theme toggle: single cross-fade for the whole document (see ThemeToggle + startViewTransition). */
 @media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root),
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 0.2s;
+    animation-duration: 0.12s;
     animation-timing-function: ease;
   }
 }
@@ -170,12 +176,6 @@ a {
 
   .rainbow-letter {
     animation: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
   }
 }
 

@@ -31,6 +31,7 @@ export default function ArticleImage({
       width={width}
       height={height}
       priority={priority}
+      fetchPriority={priority ? 'high' : undefined}
       className={cn('article-image', variant && `article-image--${variant}`, className)}
       sizes={ARTICLE_MEDIA_SIZES}
     />
