@@ -40,11 +40,13 @@ export default function useCardGridRows(items: CardGridSerializableItem[]) {
    * Start in `enter` so SSR HTML already carries the keyframed classes.
    * Animations begin on first paint (not after hydration), which removes the
    * visible → opacity-0 snap that read as judder on cold mobile loads.
+   * The first card skips the fade: Chrome only counts its image as painted (LCP)
+   * once the animation is cleared, which waits for hydration.
    */
   const [rows, setRows] = useState<GridRow[]>(() =>
     enterRowsFor(sortedItemsForFilter(items, 'all'), {
       staggerCap: cardInitialStaggerCap,
-    }),
+    }).map((row, index) => (index === 0 ? { item: row.item, phase: 'stay' as const } : row)),
   )
   const wantedSorted = useMemo(() => sortedItemsForFilter(items, filter), [items, filter])
   const prevWantedRef = useRef(wantedSorted)
