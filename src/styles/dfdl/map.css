@@ -56,7 +56,7 @@
   --article-ease-out: var(--motion-ease-out);
   --article-duration-fast: var(--motion-fast);
   --article-duration-ui: var(--motion-normal);
-  --article-duration-enter: var(--motion-slow);
+  --article-duration-enter: var(--motion-fast);
 }
 
 /* Article headings take the dfdl heading family (sans); the title keeps Lora via font-serif. */

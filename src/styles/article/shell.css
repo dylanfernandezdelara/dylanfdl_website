@@ -3,17 +3,7 @@
   --article-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --article-duration-fast: 150ms;
   --article-duration-ui: 280ms;
-  --article-duration-enter: 520ms;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  --article-duration-enter: 150ms;
 }
 
 /* Single home for the article's measure, type scale, and vertical rhythm.
@@ -151,7 +141,7 @@ html {
   line-height: 1.5rem;
   color: var(--fg1);
   animation: article-body-in var(--article-duration-enter) var(--article-ease-out) backwards;
-  animation-delay: 80ms;
+  animation-delay: 30ms;
 }
 
 .article-shell__body > :first-child {

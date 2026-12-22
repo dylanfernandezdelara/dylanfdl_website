@@ -29,7 +29,7 @@ export function collectPageSearchTargets(): SearchTarget<HTMLElement>[] {
 
 export function activatePageSearchResult(result: SearchResult<HTMLElement>) {
   result.element.scrollIntoView({
-    behavior: 'smooth',
+    behavior: 'auto',
     block: 'center',
   })
 

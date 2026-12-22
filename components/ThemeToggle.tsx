@@ -39,6 +39,9 @@ export default function ThemeToggle() {
   const toggle = () => {
     const nextIsDark = !resolvedDark()
     const apply = () => {
+      // Links and buttons fade their own colours; without this they would each
+      // run that on top of the page cross-fade.
+      document.documentElement.classList.add('theme-switching')
       document.documentElement.classList.remove('light', 'dark')
       if (nextIsDark) {
         document.documentElement.classList.add('dark')
@@ -48,6 +51,9 @@ export default function ThemeToggle() {
         localStorage.setItem('theme', 'light')
       }
       setIsDark(nextIsDark)
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => document.documentElement.classList.remove('theme-switching')),
+      )
     }
 
     if (motionReady && !prefersReducedMotion && typeof document.startViewTransition === 'function') {
