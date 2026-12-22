@@ -128,6 +128,21 @@ describe('CardGridCard', () => {
     expect(imagePath(container.querySelector('img'))).toBe('/writing/projects/example/before-after.jpg')
   })
 
+  it('starts only the priority card from the HTML', () => {
+    const { container } = render(
+      <>
+        <CardGridCard row={row(videoProject)} priority />
+        <CardGridCard row={row(music)} />
+      </>,
+    )
+
+    const [first, second] = container.querySelectorAll('video')
+    expect(first?.getAttribute('src')).toBe('/writing/projects/example/card-loop.mp4')
+    expect(first?.autoplay).toBe(true)
+    expect(second?.autoplay).toBe(false)
+    expect(second?.getAttribute('preload')).toBe('none')
+  })
+
   it('renders the looping video on music cards too', () => {
     mockReducedMotion(false)
     const { container } = render(<CardGridCard row={row(music)} />)
