@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type RefObject } from 'react'
 
+import { afterPageLoad } from '@/lib/afterPageLoad'
+
 type CardVideoProps = {
   src: string
-  poster?: string
   className?: string
 }
 
@@ -61,8 +62,9 @@ function useAttachAndPlayVideoWhenVisible(
       { rootMargin: '200px 0px', threshold: 0.01 },
     )
 
-    observer.observe(video)
+    const cancelObserve = afterPageLoad(() => observer.observe(video))
     return () => {
+      cancelObserve()
       observer.disconnect()
     }
   }, [src, videoRef])
@@ -70,7 +72,8 @@ function useAttachAndPlayVideoWhenVisible(
   return sourceAttached
 }
 
-export default function CardVideo({ src, poster, className }: CardVideoProps) {
+/** Transparent until its first frame, so the card's still image shows through while it loads. */
+export default function CardVideo({ src, className }: CardVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const sourceAttached = useAttachAndPlayVideoWhenVisible(videoRef, src)
 
@@ -81,7 +84,6 @@ export default function CardVideo({ src, poster, className }: CardVideoProps) {
       loop
       playsInline
       preload="none"
-      poster={poster}
       className={className}
       data-source-attached={sourceAttached ? 'true' : undefined}
     />

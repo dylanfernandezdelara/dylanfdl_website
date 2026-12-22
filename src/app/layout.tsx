@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
-import { GeistMono } from 'geist/font/mono'
 import { Lora } from 'next/font/google'
 
 import {
@@ -22,7 +21,6 @@ import '../styles/dfdl/map.css'
 
 const lora = Lora({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
   variable: '--font-lora',
 })
 
@@ -63,7 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${GeistMono.variable} ${lora.variable} font-sans`}
+      className={`${lora.variable} font-sans`}
       suppressHydrationWarning
     >
       <head>

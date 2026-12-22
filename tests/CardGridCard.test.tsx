@@ -40,6 +40,11 @@ const videoProject: CardGridSerializableItem = {
   videoSrc: '/writing/projects/example/card-loop.mp4',
 }
 
+/** The original file behind a next/image URL. */
+function imagePath(img: HTMLImageElement | null): string | null {
+  return new URL(img?.getAttribute('src') ?? '', 'http://localhost').searchParams.get('url')
+}
+
 function mockReducedMotion(reduce: boolean) {
   vi.stubGlobal(
     'matchMedia',
@@ -78,7 +83,7 @@ describe('CardGridCard', () => {
     expect(link.getAttribute('target')).toBe('_blank')
     expect(container.querySelector('video')).not.toBeNull()
     const img = container.querySelector('img')
-    expect(img?.getAttribute('src')).toBe('/artifacts/yale-dance-lab-poster.webp')
+    expect(imagePath(img)).toBe('/artifacts/yale-dance-lab-poster.webp')
     expect(img?.className).toContain('object-cover')
   })
 
@@ -112,9 +117,7 @@ describe('CardGridCard', () => {
     // No <source> children and no autoplay attribute: the component attaches
     // the src itself when the card first becomes visible, then plays.
     expect(container.querySelectorAll('source')).toHaveLength(0)
-    expect(container.querySelector('img')?.getAttribute('src')).toBe(
-      '/writing/projects/example/before-after.jpg',
-    )
+    expect(imagePath(container.querySelector('img'))).toBe('/writing/projects/example/before-after.jpg')
   })
 
   it('renders the video even under reduced motion, over the still image', () => {
@@ -122,9 +125,7 @@ describe('CardGridCard', () => {
     const { container } = render(<CardGridCard row={row(videoProject)} />)
 
     expect(container.querySelector('video')).not.toBeNull()
-    expect(container.querySelector('img')?.getAttribute('src')).toBe(
-      '/writing/projects/example/before-after.jpg',
-    )
+    expect(imagePath(container.querySelector('img'))).toBe('/writing/projects/example/before-after.jpg')
   })
 
   it('renders the looping video on music cards too', () => {
@@ -133,9 +134,8 @@ describe('CardGridCard', () => {
 
     const video = container.querySelector('video')
     expect(video).not.toBeNull()
-    expect(video?.getAttribute('poster')).toBe('/artifacts/yale-dance-lab-poster.webp')
-    expect(container.querySelector('img')?.getAttribute('src')).toBe(
-      '/artifacts/yale-dance-lab-poster.webp',
-    )
+    // The still underneath is the poster, so the full-size file is never fetched.
+    expect(video?.hasAttribute('poster')).toBe(false)
+    expect(imagePath(container.querySelector('img'))).toBe('/artifacts/yale-dance-lab-poster.webp')
   })
 })

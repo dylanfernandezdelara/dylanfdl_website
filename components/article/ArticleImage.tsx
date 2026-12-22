@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { ARTICLE_MEDIA_SIZES } from '@/lib/articleMedia'
 import { cn } from '@/lib/utils'
 
 type ArticleImageProps = {
@@ -22,7 +23,6 @@ export default function ArticleImage({
   className,
   darkSrc,
 }: ArticleImageProps) {
-  const sizes = '(max-width: 768px) 100vw, min(840px, 100vw)'
   const image = (imageSrc: string, variant?: 'light' | 'dark') => (
     <Image
       src={imageSrc}
@@ -32,7 +32,7 @@ export default function ArticleImage({
       height={height}
       priority={priority}
       className={cn('article-image', variant && `article-image--${variant}`, className)}
-      sizes={sizes}
+      sizes={ARTICLE_MEDIA_SIZES}
     />
   )
 

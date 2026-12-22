@@ -105,6 +105,8 @@ public/writing/<kind>/<slug>/
 
 Then reference them as `/writing/<kind>/<slug>/demo.mp4`.
 
+Give every `ArticleVideo` a `poster`: with one, the video isn't downloaded until the page has loaded and it is on screen. Add `priority` when it is the first thing in the article.
+
 ## Layout defaults
 
 - Prose stays at the 65ch reading measure.
