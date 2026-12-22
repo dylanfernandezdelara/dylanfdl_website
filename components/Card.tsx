@@ -30,7 +30,7 @@ export type CardProps = {
   imageMatte?: string
   /** Muted loop shown over the image; the image stays as poster and fallback. */
   videoSrc?: string
-  /** Load the image first; for the card most likely to be on screen at page load. */
+  /** Load the image first and start the video from the HTML; for the card most likely to be on screen at page load. */
   priority?: boolean
 }
 
@@ -64,6 +64,7 @@ export default function Card({
           {videoSrc ? (
             <CardVideo
               src={videoSrc}
+              eager={priority}
               className={cn(mediaImageClassName, 'object-cover')}
             />
           ) : null}
