@@ -2,7 +2,7 @@
   display: none;
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1152px) {
   .article-toc {
     display: block;
     position: sticky;
