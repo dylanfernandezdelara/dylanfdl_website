@@ -7,11 +7,11 @@
      together instead of drifting apart one override at a time. */
   .article-page {
     --article-title-size: 1.5rem;
-    --article-title-block-offset: 2.5rem;
-    --article-paragraph-gap: 1rem;
-    --article-section-space: 2rem;
-    --article-subsection-space: 1.5rem;
-    --article-figure-gap: 1.5rem;
+    --article-title-block-offset: 3rem;
+    --article-header-space: 2.5rem;
+    --article-section-space: 3rem;
+    --article-subsection-space: 2rem;
+    --article-figure-gap: 2rem;
   }
 
   .article-shell__body blockquote {
