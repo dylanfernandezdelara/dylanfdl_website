@@ -6,7 +6,7 @@ Work filter lets a visitor show All, Projects, Notes, or Music cards on the home
 
 - `filter-tabs` exposes All, Projects, Notes, and Music in a tablist named `Filter work`.
 - `filter-all` shows writing cards (if any) and music cards together.
-- `filter-projects` hides music and notes.
+- `filter-projects` shows published projects, including `Building my own TV Home Screen`, and hides music and notes.
 - `filter-notes` hides music and projects.
 - `filter-music` shows the concert cards, including `Stravinsky: Le Sacre du Printemps`.
 
@@ -25,7 +25,7 @@ Preconditions:
 - **See tabs.** Find `tablist` `Filter work`. Tabs `All`, `Projects`, `Notes`, and `Music` exist. Default selected tab is `All` (`aria-selected=true`).
 - **Filter music.** Click `tab` `Music`. `Music` becomes `aria-selected=true`. `#tabpanel-work` has `aria-labelledby=tab-music`. A link whose name starts with `Stravinsky: Le Sacre du Printemps` is present. Writing-only titles such as `Component showcase` are absent.
 - **Filter notes.** Click `tab` `Notes`. `Notes` is selected. Music titles are gone. There are no published notes today, so an empty panel is expected on local and live. Draft `component-showcase` is not a Notes card.
-- **Filter projects.** Click `tab` `Projects`. `Projects` is selected. Music titles are gone. There are no published projects today, so an empty panel is the expected published state.
+- **Filter projects.** Click `tab` `Projects`. `Projects` is selected. Music titles are gone. A link whose name starts with `Building my own TV Home Screen` is present.
 - **Return to all.** Click `tab` `All`. Music cards return.
 - **Proof.** After the Music click, write `work-filter-music.aria.txt` (tablist, `aria-selected` on Music, Stravinsky link) and `work-filter-music.png` of the selected Music tab plus at least one music card. That falsifies "tabs do nothing". Do not film the pill animation.
 
